@@ -15,7 +15,7 @@ export function HeroIntro({
   return (
     <div className={className}>
       {Children.map(children, (child, i) => (
-        <div className="hero-rise" style={{ animationDelay: `${delay + i * 0.09}s` }}>
+        <div className="hero-rise" style={{ animationDelay: `calc(var(--cold-lead, 0s) + ${(delay + i * 0.09).toFixed(3)}s)` }}>
           {child}
         </div>
       ))}

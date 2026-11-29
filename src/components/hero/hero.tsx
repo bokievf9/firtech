@@ -34,7 +34,7 @@ export async function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
       {/* The backdrop from before the orbit: the aurora gradient from the first paint and, on capable devices, the WebGL field (src/components/live). */}
       <HeroField />
       <div className="relative mx-auto grid w-full site-container items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(44vw,var(--orbit-size)))] lg:gap-8 xl:gap-14">
-        <div className="min-w-0">
+        <div className="hero-scrub-text min-w-0">
           <HeroIntro delay={0}>
             <p data-hero-eyebrow className="mb-4 text-footnote font-semibold text-accent-text">
               {h.eyebrowLine}

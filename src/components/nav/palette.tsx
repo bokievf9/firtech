@@ -80,7 +80,11 @@ export function Palette({ locale, copy, rail }: { locale: Locale; copy: Dict['pa
 
   return (
     <>
-      {nav.paletteOpen ? <PaletteDialog locale={locale} copy={copy} sections={railAllowed(pathname) ? items : []} activeSection={nav.active} pathname={pathname} onNavigate={(href) => router.push(href)} /> : null}
+      {nav.paletteOpen ? <PaletteDialog locale={locale} copy={copy} sections={railAllowed(pathname) ? items : []} activeSection={nav.active} pathname={pathname} onNavigate={(href) => {
+        // Keyboard-initiated: the page change is instant (PageTransition reads this).
+        document.documentElement.dataset.navInstant = ''
+        router.push(href)
+      }} /> : null}
     </>
   )
 }

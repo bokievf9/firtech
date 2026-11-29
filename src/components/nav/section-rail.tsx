@@ -14,8 +14,8 @@ import { jumpTo, sectionProgress, useNav } from './nav-store'
 // The Fira marker is decorative and only needed after hydration: its SVG code loads on its own.
 const FiraFlat = dynamic(() => import('../fira/fira-flat').then((m) => m.FiraFlat), { ssr: false })
 
-const ROW = 28 // px per section (the storyboard's 8 x 28 px rail)
-const MARK = 28 // marker size
+const ROW = 36 // px per section (loud pass: the rail is bigger than the storyboard's 8 x 28 px)
+const MARK = 36 // marker size
 
 // Desktop section rail (docs/motion-storyboard.md §3.2, 3.5): a thin vertical line on the right edge with
 // one real <a href="#id"> tick per section. The server renders it for the home page; other pages fill it
@@ -95,11 +95,11 @@ export function SectionRail({ rail }: { rail: Dict['rail'] }) {
       aria-label={rail.label}
       data-section-rail
       data-hidden={nav.paletteOpen ? 'true' : undefined}
-      className="rail print-hidden fixed top-1/2 right-6 z-30 hidden -translate-y-1/2 lg:block"
+      className="rail print-hidden fixed top-1/2 right-5 z-30 hidden -translate-y-1/2 lg:block"
     >
-      <span aria-hidden="true" className="rail-pill material-thick pointer-events-none absolute -inset-y-2.5 -right-2 w-[10.5rem] rounded-2xl" />
-      <ol ref={list} onKeyDown={onKeyDown} className="relative flex w-5 flex-col" style={{ height: `min(60vh, ${count * ROW}px)` }}>
-        <span aria-hidden="true" className="absolute top-3.5 bottom-3.5 left-1/2 w-px -translate-x-1/2 bg-line-strong" />
+      <span aria-hidden="true" className="rail-pill material-thick pointer-events-none absolute -inset-y-3 -right-2 w-[12.5rem] rounded-2xl" />
+      <ol ref={list} onKeyDown={onKeyDown} className="relative flex w-8 flex-col" style={{ height: `min(60vh, ${count * ROW}px)` }}>
+        <span aria-hidden="true" className="absolute top-4 bottom-4 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-line-strong" />
         {items.map((item, i) => (
           <li key={item.id} className="relative min-h-0 flex-1">
             <a
@@ -109,10 +109,10 @@ export function SectionRail({ rail }: { rail: Dict['rail'] }) {
               aria-current={i === active ? 'location' : undefined}
               tabIndex={i === active ? 0 : -1}
               onClick={(e) => onClick(e, item.id)}
-              className="rail-tick group relative flex h-full w-5 items-center justify-center rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent-text"
+              className="rail-tick group relative flex h-full w-8 items-center justify-center rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent-text"
             >
-              <span aria-hidden="true" className="rail-dot block size-1.5 rounded-full bg-faint" />
-              <span aria-hidden="true" className="rail-label pointer-events-none absolute top-1/2 right-7 w-28 -translate-y-1/2 truncate text-right font-mono text-[11px] text-muted">
+              <span aria-hidden="true" className="rail-dot block size-2 rounded-full bg-faint" />
+              <span aria-hidden="true" className="rail-label pointer-events-none absolute top-1/2 right-11 max-w-44 truncate rounded-full border border-hairline border-glass-line bg-elevated px-3 py-1.5 text-right font-mono text-xs whitespace-nowrap text-fg shadow-card">
                 {item.label}
               </span>
             </a>
@@ -121,10 +121,10 @@ export function SectionRail({ rail }: { rail: Dict['rail'] }) {
         <motion.span
           aria-hidden="true"
           data-rail-fira
-          className="rail-fira pointer-events-none absolute top-0 left-1/2 -ml-3.5 size-7"
+          className="rail-fira pointer-events-none absolute top-0 left-1/2 -ml-[18px] size-9"
           style={{ transform }}
         >
-          <FiraFlat emotion={emotion} className="size-7" />
+          <FiraFlat emotion={emotion} className="size-9" />
         </motion.span>
       </ol>
       <span aria-hidden="true" className="rail-hint pointer-events-none absolute -top-6 right-0 font-mono text-[10px] text-faint">

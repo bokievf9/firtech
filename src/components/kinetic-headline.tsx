@@ -26,12 +26,13 @@ export function KineticHeadline({
             className={i === accent ? 'kinetic-line kinetic-accent block' : 'kinetic-line block'}
           >
             {line.split(' ').map((word, w, all) => {
-              const delay = 0.06 + index++ * 0.065
+              const delay = 0.05 + index++ * 0.055
               // The accent line runs two animations (rise, then sweep); each gets its own delay.
+              const lead = 'var(--cold-lead, 0s)'
               const animationDelay =
                 i === accent
-                  ? `${delay.toFixed(3)}s, ${(delay + 1.1).toFixed(3)}s`
-                  : `${delay.toFixed(3)}s`
+                  ? `calc(${lead} + ${delay.toFixed(3)}s), calc(${lead} + ${(delay + 0.9).toFixed(3)}s)`
+                  : `calc(${lead} + ${delay.toFixed(3)}s)`
               return (
                 <Fragment key={`${word}-${w}`}>
                   <span className="kinetic-mask">

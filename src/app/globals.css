@@ -607,7 +607,7 @@
 */
 @keyframes hero-rise {
   from {
-    transform: translateY(28px);
+    transform: translateY(64px);
   }
 }
 
@@ -618,7 +618,11 @@
 }
 
 .hero-rise {
-  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-rise 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* The very first visit: the cold open covers the first 1.1 s, so the hero waits for the hole to open. */
+:root[data-cold='on'] {
+  --cold-lead: 1.05s;
 }
 
 .hero-line {
@@ -914,7 +918,7 @@
 */
 @keyframes word-rise {
   from {
-    transform: translateY(108%) rotate(4deg);
+    transform: translateY(115%) rotate(7deg);
   }
 }
 
@@ -929,7 +933,7 @@
 .kinetic-word {
   display: inline-block;
   transform-origin: 0 100%;
-  animation: word-rise 1.05s var(--ease-out-expo) both;
+  animation: word-rise 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 /* The accent line: lime, with a soft light that sweeps once after the words land. */
@@ -955,8 +959,8 @@
     background-clip: text;
     color: transparent;
     animation:
-      word-rise 1.05s var(--ease-out-expo) both,
-      accent-sweep 1.6s var(--ease-in-out-soft) 1.3s both;
+      word-rise 0.8s cubic-bezier(0.23, 1, 0.32, 1) both,
+      accent-sweep 1.6s var(--ease-in-out-soft) both;
   }
 }
 
@@ -1799,6 +1803,11 @@ html[data-film='on'] .film-scene:not([data-active]) > .film-cue-row .film-line {
   --dur-page-out: 160ms;
   --dur-page-in: 260ms;
   --scene-range: entry 10% cover 45%;
+  /* loud pass (owner 2026-11-29: «не вижу изменений»): amplitude tokens for the scenes. Keyboard actions and reduced motion ignore them. */
+  --scene-shift-lg: 96px;
+  --scene-shift-md: 56px;
+  --scene-scale-from: 0.96;
+  --dur-wipe: 500ms;
 }
 
 /* Rail: a 1 px line with one tick per section. The dot grows 6 -> 10 px (scale) and turns accent when active. */
@@ -1822,7 +1831,7 @@ html[data-film='on'] .film-scene:not([data-active]) > .film-cue-row .film-line {
     background-color var(--dur-micro) var(--ease-out-quint);
 }
 .rail-tick[aria-current='location'] .rail-dot {
-  transform: scale(1.667);
+  transform: scale(1.75);
   background-color: var(--color-accent-text);
 }
 /* The expanding pill (labels) is for wide screens only: 160 px, from the right edge, 200 ms. */
@@ -1839,6 +1848,18 @@ html[data-film='on'] .film-scene:not([data-active]) > .film-cue-row .film-line {
   opacity: 0;
   transition: opacity 120ms var(--ease-out-quint);
 }
+/* The current section's name stands next to its tick at all times (lg+): a small material pill that slides in 12 px. */
+.rail-label {
+  transform: translate(12px, -50%);
+  transition:
+    opacity 240ms var(--ease-out-quint),
+    transform 320ms var(--ease-out-expo);
+}
+.rail-tick[aria-current='location'] .rail-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+  transition-delay: 60ms;
+}
 @media (min-width: 1280px) {
   .rail:has(a:focus-visible) .rail-pill {
     opacity: 1;
@@ -1846,6 +1867,7 @@ html[data-film='on'] .film-scene:not([data-active]) > .film-cue-row .film-line {
   }
   .rail:has(a:focus-visible) .rail-label {
     opacity: 1;
+    transform: translate(0, -50%);
     transition-delay: 80ms;
   }
 }
@@ -1856,6 +1878,7 @@ html[data-film='on'] .film-scene:not([data-active]) > .film-cue-row .film-line {
   }
   .rail:hover .rail-label {
     opacity: 1;
+    transform: translate(0, -50%);
     transition-delay: 80ms;
   }
   .rail:hover .rail-hint {
@@ -1909,6 +1932,10 @@ html[data-fira-big] [data-rail-fira] {
   }
   .rail-pill {
     transform: none;
+  }
+  .rail-label,
+  .rail-tick[aria-current='location'] .rail-label {
+    transform: translate(0, -50%);
   }
   .rail-tick:active {
     transform: none;
@@ -1966,34 +1993,34 @@ html[data-fira-big] [data-rail-fira] {
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* T-C: cards rise 16 px from scale 0.97, 50 ms apart for the first six, 500 ms out-expo. */
+  /* T-C (loud pass): cards rise --scene-shift-md from scale 0.94, 90 ms apart for the first six, 700 ms out-expo. */
   .scene-stack > * {
     transition:
-      opacity 500ms var(--ease-out-expo),
-      transform 500ms var(--ease-out-expo);
-    transition-delay: 300ms;
+      opacity 700ms var(--ease-out-expo),
+      transform 700ms var(--ease-out-expo);
+    transition-delay: 540ms;
   }
   .scene-stack > :nth-child(1) {
     transition-delay: 0ms;
   }
   .scene-stack > :nth-child(2) {
-    transition-delay: 50ms;
+    transition-delay: 90ms;
   }
   .scene-stack > :nth-child(3) {
-    transition-delay: 100ms;
+    transition-delay: 180ms;
   }
   .scene-stack > :nth-child(4) {
-    transition-delay: 150ms;
+    transition-delay: 270ms;
   }
   .scene-stack > :nth-child(5) {
-    transition-delay: 200ms;
+    transition-delay: 360ms;
   }
   .scene-stack > :nth-child(6) {
-    transition-delay: 250ms;
+    transition-delay: 450ms;
   }
   [data-scene='pre'].scene-stack > * {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: translateY(var(--scene-shift-md)) scale(0.94);
   }
   [data-scene='done'].scene-stack > * {
     transition-duration: var(--dur-micro);
@@ -2004,8 +2031,8 @@ html[data-fira-big] [data-rail-fira] {
   .scene-chat > * {
     transform-origin: 0 100%;
     transition:
-      opacity var(--dur-base) var(--ease-out-quint),
-      transform var(--dur-base) var(--ease-out-quint);
+      opacity 480ms var(--ease-out-expo),
+      transform 480ms var(--ease-out-expo);
   }
   .scene-chat > :nth-child(2) {
     transition-delay: calc(var(--gap, 700ms) * 1);
@@ -2027,7 +2054,7 @@ html[data-fira-big] [data-rail-fira] {
   }
   [data-scene='pre'].scene-chat > * {
     opacity: 0;
-    transform: translateY(8px) scale(0.97);
+    transform: translateY(28px) scale(0.9);
   }
 
   /* T-I: on lg+ with a tall screen the track is a sticky stage and its children switch on one by one. */
@@ -2080,10 +2107,10 @@ html[data-fira-big] [data-rail-fira] {
 }
 @keyframes scene-drift {
   from {
-    transform: translate3d(0, -12px, 0);
+    transform: translate3d(0, -56px, 0);
   }
   to {
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 56px, 0);
   }
 }
 
@@ -2162,12 +2189,16 @@ html[data-fira-big] [data-rail-fira] {
     position: sticky;
     top: 7rem;
   }
+  /* loud pass: a step that is not on yet waits low, small and faint; switching on lifts it 64 px into place. */
+  .scene-pin-lg {
+    min-height: 260svh;
+  }
   .scene-pin-stage > * {
-    opacity: 0.4;
-    transform: translateY(12px);
+    opacity: 0.12;
+    transform: translateY(var(--scene-shift-lg)) scale(0.94);
     transition:
-      opacity var(--dur-base) var(--ease-out-quint),
-      transform var(--dur-base) var(--ease-out-quint);
+      opacity 600ms var(--ease-out-expo),
+      transform 700ms var(--ease-out-expo);
   }
   .scene-pin-stage > [data-on] {
     opacity: 1;
@@ -2451,3 +2482,160 @@ body > header {
 ::view-transition {
   pointer-events: none;
 }
+
+/* ===== loud pass (owner 2026-11-29: «изменений не видно») =====
+   Obvious motion on the home page: sections enter whole, the hero scales and drifts apart as you scroll, a
+   curtain wipes between pages, the header gets a band so nothing shows through the gap above its pill.
+   Only transform, opacity, clip-path and the individual translate/scale properties move. Amplitudes are the
+   --scene-* tokens in the T1 block. Reduced motion: none of this (the blocks sit inside no-preference). */
+
+/* Header band: a flat page-coloured strip behind the floating pill, so scrolled text never peeks above or through it. */
+.header-band {
+  background: linear-gradient(to bottom, var(--color-bg) 0 80%, transparent);
+}
+
+/* Each home section enters as a whole: 96 px up, from scale 0.96, scrubbed by its own position (view()). */
+@keyframes scene-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--scene-shift-lg)) scale(var(--scene-scale-from));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .film-scene > :not(.film-cue-row):not([data-hero]) {
+      transform-origin: 50% 0;
+      animation: scene-enter 1s cubic-bezier(0.23, 1, 0.32, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55vh;
+    }
+  }
+  /* No scroll-driven animations (Firefox): EnterFallback marks the sections and flips them once, 700 ms. */
+  @supports not (animation-timeline: view()) {
+    :root[data-enter-js] .film-scene > [data-enter] {
+      transform-origin: 50% 0;
+      transition:
+        opacity 700ms var(--ease-out-expo),
+        transform 700ms var(--ease-out-expo);
+    }
+    :root[data-enter-js] .film-scene > [data-enter='pre'] {
+      opacity: 0;
+      transform: translateY(var(--scene-shift-lg)) scale(var(--scene-scale-from));
+    }
+  }
+}
+
+/* Hero: on scroll the text block shrinks and fades, Fira climbs and grows, the ring sinks (80-200 px). */
+@keyframes hero-text-out {
+  to {
+    opacity: 0.08;
+    translate: 0 -90px;
+    scale: 0.88;
+  }
+}
+@keyframes hero-fira-out {
+  to {
+    translate: 0 -150px;
+    scale: 1.18;
+  }
+}
+@keyframes hero-ring-out {
+  to {
+    translate: 0 190px;
+    scale: 0.86;
+  }
+}
+.hero-scrub-text {
+  transform-origin: 0 40%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-scrub-text {
+      animation: hero-text-out 1s linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 85svh;
+    }
+    @media (min-width: 1024px) {
+      .orbit-fira {
+        animation: hero-fira-out 1s linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 85svh;
+      }
+      .orbit-ring {
+        animation: orbit-spin 40s linear infinite, hero-ring-out 1s linear both;
+        animation-timeline: auto, scroll(root block);
+        animation-range: normal, 0 85svh;
+      }
+      /* pausing the ring (hover, off screen) must not freeze the scroll-driven half of the pair */
+      .orbit-stage[data-paused='true'] .orbit-ring,
+      .orbit-stage[data-idle='true'] .orbit-ring {
+        animation-play-state: paused, running;
+      }
+    }
+  }
+  /* Fallback: HeroScrollFallback writes --hs (0..1) on the hero while it scrolls. */
+  @supports not (animation-timeline: scroll()) {
+    .hero-scrub-text {
+      opacity: calc(1 - var(--hs, 0) * 0.92);
+      translate: 0 calc(var(--hs, 0) * -90px);
+      scale: calc(1 - var(--hs, 0) * 0.12);
+    }
+    @media (min-width: 1024px) {
+      .orbit-fira {
+        translate: 0 calc(var(--hs, 0) * -150px);
+        scale: calc(1 + var(--hs, 0) * 0.18);
+      }
+      .orbit-ring {
+        translate: 0 calc(var(--hs, 0) * 190px);
+        scale: calc(1 - var(--hs, 0) * 0.14);
+      }
+    }
+  }
+}
+
+/* Page wipe (replaces the 12/16 px slide): the old page peels away top to bottom over a lime curtain, the new one
+   is drawn in after it, clip-path only, 500 ms in total. Back goes the other way (bottom to top). Quiet moves
+   (language, legal, cabinet...) keep the plain fade; a move from the palette (keyboard) is instant. */
+:root {
+  --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1); /* the strong ease-in-out of the animate skill: a curtain is on-screen movement */
+  --pt-old-to: inset(100% 0 0 0);
+  --pt-new-from: inset(0 0 100% 0);
+}
+:root[data-nav='back'] {
+  --pt-old-to: inset(0 0 100% 0);
+  --pt-new-from: inset(100% 0 0 0);
+}
+@keyframes pt-wipe-old {
+  to {
+    clip-path: var(--pt-old-to);
+  }
+}
+@keyframes pt-wipe-new {
+  from {
+    clip-path: var(--pt-new-from);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:is([data-nav='forward'], [data-nav='back'], [data-nav='sibling'])::view-transition-group(root) {
+    background: var(--color-accent);
+  }
+  :root:is([data-nav='forward'], [data-nav='back'], [data-nav='sibling'])::view-transition-old(root) {
+    animation: pt-wipe-old 230ms var(--ease-wipe) both;
+  }
+  :root:is([data-nav='forward'], [data-nav='back'], [data-nav='sibling'])::view-transition-new(root) {
+    animation: pt-wipe-new 270ms var(--ease-wipe) 230ms both;
+  }
+}
+:root[data-nav='instant']::view-transition-group(*),
+:root[data-nav='instant']::view-transition-old(*),
+:root[data-nav='instant']::view-transition-new(*) {
+  animation: none !important;
+}
+/* ===== end loud pass ===== */

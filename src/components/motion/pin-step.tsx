@@ -13,9 +13,11 @@ export function PinStep({
   className,
   stageClassName,
   as = 'div',
+  large = false,
   children,
   ...rest
 }: {
+  large?: boolean
   className?: string
   stageClassName?: string
   as?: 'div' | 'ol' | 'ul'
@@ -74,7 +76,7 @@ export function PinStep({
 
   const Stage = as as 'div'
   return (
-    <div ref={track} className={cn('scene-pin', className)}>
+    <div ref={track} className={cn('scene-pin', large && 'scene-pin-lg', className)}>
       <Stage ref={stage as never} className={cn('scene-pin-stage', stageClassName)} {...rest}>
         {children}
       </Stage>

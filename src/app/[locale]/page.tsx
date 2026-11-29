@@ -6,6 +6,7 @@ import { FilmFinale } from '@/components/film/film-finale'
 import { FilmStage } from '@/components/film/film-stage'
 import { OfficeScene } from '@/components/film/office-scene'
 import { PainsSection } from '@/components/film/pains-section'
+import { ScrollFallback } from '@/components/motion/scroll-fallback'
 import { HomeAgents } from '@/components/home-agents'
 import { Hero } from '@/components/hero/hero'
 import { ColdOpen } from '@/components/home/cold-open'
@@ -96,6 +97,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <JsonLd data={faqJsonLd(dict.faq.items)} />
       <RefCapture />
       <ColdOpen />
+      <ScrollFallback />
       {filmScenes.map((scene) => (
         <FilmSceneBlock
           key={scene.id}

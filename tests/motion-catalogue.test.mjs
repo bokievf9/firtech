@@ -110,11 +110,11 @@ test('the templates are wired into the page groups of the storyboard', () => {
     const s = read(file)
     for (const n of names) assert.match(s, new RegExp(`<${n}\\b`), `${file} uses ${n}`)
   }
-  uses('src/components/film/pains-section.tsx', 'CardStack', 'Wipe')
+  uses('src/components/film/pains-section.tsx', 'PinStep', 'Wipe')
   uses('src/components/products/products-bento.tsx', 'CardStack')
   uses('src/components/ladder.tsx', 'Blueprint')
   uses('src/components/work-timeline.tsx', 'Blueprint')
-  uses('src/components/solutions-home.tsx', 'CardStack')
+  uses('src/components/solutions-home.tsx', 'PinStep')
   uses('src/components/home-agents.tsx', 'CardStack')
   uses('src/components/product-sections/story-blocks.tsx', 'Blueprint', 'PinStep', 'PhoneChat', 'CardStack', 'Wipe')
   uses('src/components/product-sections/common-blocks.tsx', 'TitleReveal', 'CardStack')

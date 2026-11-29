@@ -24,7 +24,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
     if (from === pathname) return
     last.current = pathname
     const root = document.documentElement
-    const dir = navDirection(from, pathname)
+    // A move started from the command palette (keyboard) is instant: no wipe, no fade (frequency gate).
+    const instant = root.dataset.navInstant !== undefined
+    delete root.dataset.navInstant
+    const dir = instant ? 'instant' : navDirection(from, pathname)
     root.dataset.nav = dir
     // Sound (off by default): swish up when going deeper, down when going back; quiet fades make no sound.
     if (dir === 'forward' || dir === 'sibling') playCue('page')

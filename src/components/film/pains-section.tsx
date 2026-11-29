@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Dict } from '@/content'
 import type { Locale } from '@/lib/i18n'
 import { isProductId, productPath } from '@/lib/product-ids'
-import { CardStack } from '../motion/card-stack'
+import { PinStep } from '../motion/pin-step'
 import { Wipe } from '../motion/wipe'
 import { Section, SectionHeader } from '../ui/section'
 
@@ -16,7 +16,7 @@ export function PainsSection({ dict, locale }: { dict: Dict; locale: Locale }) {
   return (
     <Section id="pains">
       <SectionHeader title={t.title} lead={t.sub} />
-      <CardStack as="ol" className="mt-12 grid gap-gutter lg:grid-cols-3">
+      <PinStep as="ol" large className="mt-12" stageClassName="grid gap-gutter lg:grid-cols-3">
         {t.items.map((item) => {
           const product = isProductId(item.product) ? item.product : null
           return (
@@ -50,7 +50,7 @@ export function PainsSection({ dict, locale }: { dict: Dict; locale: Locale }) {
             </li>
           )
         })}
-      </CardStack>
+      </PinStep>
     </Section>
   )
 }

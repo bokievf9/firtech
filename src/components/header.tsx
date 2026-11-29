@@ -84,6 +84,15 @@ export function Header({
       <div
         className="relative mx-auto flex h-14 max-w-6xl items-center 2xl:max-w-[84rem] 3xl:h-16 3xl:max-w-[96rem] 4xl:max-w-[94rem] justify-between rounded-full pr-2 pl-5 3xl:pr-3 3xl:pl-7"
       >
+        {/* The band: a flat strip over the whole top edge (gap above the pill included), so text scrolling under the header never shows above or through it. */}
+        <span
+          aria-hidden="true"
+          data-header-band
+          className={cn(
+            'header-band pointer-events-none fixed inset-x-0 top-0 -z-10 h-[5.25rem] transition-opacity duration-300 ease-out-quint',
+            scrolled ? 'opacity-100' : 'opacity-0',
+          )}
+        />
         {/* The material: fades in behind the bar once the page scrolls (opacity only). */}
         <span
           aria-hidden="true"

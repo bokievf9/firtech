@@ -9,7 +9,7 @@ import type { Locale } from '@/lib/i18n'
 import { fromLine } from '@/lib/price-format'
 import { getPricing } from '@/lib/pricing-store'
 import { solutionCopy, type SolutionKind } from '@/lib/solutions'
-import { CardStack } from './motion/card-stack'
+import { PinStep } from './motion/pin-step'
 import { Reveal } from './reveal'
 import { SpotlightCard } from './spotlight-card'
 import { SectionHeader } from './ui/section'
@@ -36,7 +36,7 @@ export async function SolutionsHome({ dict, locale }: { dict: Dict; locale: Loca
     <section id="solutions" className="mx-auto site-container scroll-mt-24 py-section">
       <SectionHeader title={t.title} lead={t.sub} />
 
-      <CardStack as="ul" className="mt-12 grid gap-gutter sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4">
+      <PinStep as="ul" large className="mt-12" stageClassName="grid gap-gutter sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4">
         {homeSolutionKinds.map((kind) => {
           const copy = solutionCopy(kind, locale, dict, pricing)
           const price = nichePrice(kind, pricing)
@@ -63,7 +63,7 @@ export async function SolutionsHome({ dict, locale }: { dict: Dict; locale: Loca
             </li>
           )
         })}
-      </CardStack>
+      </PinStep>
 
       <Reveal className="mt-10">
         <Link href={`/${locale}/solutions`} data-cta="solutions_all" className={cn(buttonStyles.secondary, 'group')}>

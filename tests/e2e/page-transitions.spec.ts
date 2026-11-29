@@ -51,17 +51,15 @@ async function settle(page: Page, url: RegExp) {
 test.describe('page transitions (Chromium)', () => {
   test.use({ viewport: desktop })
 
-  test('forward slides the page, the chrome stays put, nothing errors, the content is there after 600 ms', async ({ page }) => {
+  test('forward wipes the page (lime curtain, clip-path), the chrome stays put, nothing errors, the content is there after 700 ms', async ({ page }) => {
     const errors = watchErrors(page)
     await hook(page)
     await open(page, '/ru')
     await page.locator('header a[href="/ru/how-we-work"]').first().click()
     const rec = await lastRecord(page, '/ru/how-we-work')
     expect(rec.nav).toBe('forward')
-    expect(rec.out).toBe('pt-out/0.16s')
-    expect(rec.in).toBe('pt-in/0.26s')
-    expect(rec.pout).toBe('-12px')
-    expect(rec.pin).toBe('16px')
+    expect(rec.out).toBe('pt-wipe-old/0.23s')
+    expect(rec.in).toBe('pt-wipe-new/0.27s')
     expect(rec.header, 'the header group does not animate').toBe('none')
     await settle(page, /\/ru\/how-we-work$/)
     await expect(page.locator('main h1').first()).toBeVisible()
@@ -69,14 +67,15 @@ test.describe('page transitions (Chromium)', () => {
     expect(errors).toEqual([])
   })
 
-  test('going up the map mirrors the slide (back direction)', async ({ page }) => {
+  test('going up the map mirrors the wipe (back direction)', async ({ page }) => {
     await hook(page)
     await open(page, '/ru/products/admin')
     await page.locator('header a[href="/ru/how-we-work"]').first().click()
     const rec = await lastRecord(page, '/ru/how-we-work')
     expect(rec.nav).toBe('back')
-    expect(rec.pout).toBe('12px')
-    expect(rec.pin).toBe('-16px')
+    expect(rec.out).toBe('pt-wipe-old/0.23s')
+    const to = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--pt-old-to').trim())
+    expect(to === 'inset(0 0 100% 0)' || to === 'inset(0px 0px 100% 0px)', `back peels upward: ${to}`).toBe(true)
   })
 
   test('the browser Back button swaps at once, restores the scroll position and logs nothing', async ({ page }) => {
@@ -109,14 +108,14 @@ test.describe('page transitions (Chromium)', () => {
     expect(marker.every((n) => n === 'none')).toBe(true)
   })
 
-  test('the legal pages fade: no slide and no Fira morph', async ({ page }) => {
+  test('the legal pages fade: no wipe and no Fira morph', async ({ page }) => {
     await hook(page)
     await open(page, '/ru')
     await page.locator('footer a[href="/ru/terms"]').first().click()
     const rec = await lastRecord(page, '/ru/terms')
     expect(rec.nav).toBe('fade')
-    expect(rec.pin).toBe('0px')
-    expect(rec.pout).toBe('0px')
+    expect(rec.out).toBe('pt-out/0.16s')
+    expect(rec.in).toBe('pt-in/0.2s')
     expect(rec.fira).toBe('none')
   })
 
@@ -180,5 +179,34 @@ test.describe('reduced motion and unsupported browsers', () => {
     await page.locator('header a[href="/ru"]').first().click()
     await settle(page, /\/ru$/)
     expect(errors).toEqual([])
+  })
+})
+
+test.describe('palette navigation (keyboard)', () => {
+  test.use({ viewport: desktop })
+
+  test('a page change started from the palette is instant: no wipe, no fade', async ({ page }) => {
+    await hook(page)
+    await open(page, '/ru')
+    await page.keyboard.press('Control+k')
+    await page.keyboard.type('как работаем')
+    await page.keyboard.press('Enter')
+    await page.waitForURL(/\/ru\/how-we-work$/, { timeout: 20_000 })
+    const rec = await lastRecord(page, '/ru/how-we-work')
+    expect(rec.nav).toBe('instant')
+    expect(rec.out).toBe('none/0s')
+  })
+})
+
+test.describe('page transitions with reduced motion', () => {
+  test.use({ viewport: desktop, reducedMotion: 'reduce' })
+
+  test('no wipe: the new page only fades in', async ({ page }) => {
+    await hook(page)
+    await open(page, '/ru')
+    await page.locator('header a[href="/ru/how-we-work"]').first().click()
+    const rec = await lastRecord(page, '/ru/how-we-work')
+    expect(rec.out).toBe('none/0s')
+    expect(rec.in).toMatch(/^pt-fade-in\//)
   })
 })
