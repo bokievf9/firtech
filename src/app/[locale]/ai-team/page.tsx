@@ -6,7 +6,7 @@ import { CardStack } from '@/components/motion/card-stack'
 import { TitleReveal } from '@/components/motion/title-reveal'
 import { TourDot } from '@/components/motion/tour-dot'
 import { AgentExplorer } from '@/components/ai-team/agent-explorer'
-import { dayAgentPath, dayAgents, newDayAgents } from '@/lib/day-agents'
+import { dayAgentPath, dayAgents, latestNewDayAgents } from '@/lib/day-agents'
 import { AgentCard, DayAgentCard } from '@/components/ai-team/agent-list'
 import { ChannelsRow } from '@/components/ai-team/channels-row'
 import { TeamGlyph } from '@/components/ai-team/team-parts'
@@ -238,7 +238,7 @@ export default async function AiTeamPage({ params }: PageProps<'/[locale]/ai-tea
             label={t.agents.filterLabel}
             allLabel={t.agents.allLabel}
             popularLabel={t.agents.popularLabel}
-            popularIds={[...newDayAgents().map((a) => a.id), ...popularAgentIds]}
+            popularIds={[...latestNewDayAgents().map((a) => a.id), ...popularAgentIds]}
             teams={aiTeamIds.map((id) => ({ id, name: t.items[id].title }))}
             cards={[
               ...dayAgents.map((agent) => ({

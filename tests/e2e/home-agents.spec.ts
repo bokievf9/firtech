@@ -12,7 +12,7 @@ for (const [label, size] of Object.entries(SIZES)) {
       const section = page.locator('[data-home-agents]')
       await section.scrollIntoViewIfNeeded()
       await expect(section.getByRole('heading', { level: 2, name: 'Самые нужные агенты' })).toBeVisible()
-      await expect(section.locator('[data-home-agent-card]')).toHaveCount(7)
+      await expect(section.locator('[data-home-agent-card]')).toHaveCount(8) // seven core cards + the newest agent of the day
       const first = section.locator('[data-home-agent-card="lead-handler"]')
       await expect(first).toBeVisible()
       await expect(first.getByText(/^от\s[\d\s]+USD разово \+ [\d\s]+USD\/мес$/)).toBeVisible()
@@ -34,5 +34,5 @@ test('nav «Агенты» opens /ai-team on the popular filter', async ({ page 
   await page.getByRole('navigation').first().getByRole('link', { name: 'Агенты', exact: true }).click()
   await page.waitForURL(/\/ru\/ai-team#agents/)
   await expect(page.locator('[data-agents-team="popular"]')).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('[data-agent-card]')).toHaveCount(6)
+  await expect(page.locator('[data-agent-card]')).toHaveCount(7) // six popular + the newest agent of the day
 })

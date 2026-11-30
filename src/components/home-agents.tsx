@@ -2,7 +2,7 @@ import { ArrowRight } from '@phosphor-icons/react/ssr'
 import Link from 'next/link'
 import type { Dict } from '@/content'
 import { agentBuilderHref, agentCopy, agentPath, popularAgentIds } from '@/lib/ai-teams'
-import { dayAgentPath, dayAgentPrice, dayAgentUi, newDayAgents } from '@/lib/day-agents'
+import { dayAgentPath, dayAgentPrice, dayAgentUi, latestNewDayAgents } from '@/lib/day-agents'
 import { agentChannelIds } from '@/lib/agent-ids'
 import { channelName, publicChannels } from '@/lib/channels'
 import { buttonClass, cn } from '@/lib/cn'
@@ -87,7 +87,7 @@ export async function HomeAgents({ locale, dict }: { locale: Locale; dict: Dict 
             </li>
           )
         })}
-        {newDayAgents().map((agent) => {
+        {latestNewDayAgents().map((agent) => {
           const copy = agent.copy[locale]
           const price = dayAgentPrice(agent.id, pricing)
           return (

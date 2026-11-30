@@ -36,3 +36,7 @@ export function isNewDayAgent(agent: DayAgent, now: Date = new Date()): boolean 
 }
 
 export const newDayAgents = (now: Date = new Date()) => dayAgents.filter((a) => isNewDayAgent(a, now))
+
+// Home and the «Популярные» filter show only the newest launch, so a new agent every day never floods them.
+export const latestNewDayAgents = (limit = 1, now: Date = new Date()) =>
+  [...newDayAgents(now)].sort((a, b) => b.launch.localeCompare(a.launch)).slice(0, limit)

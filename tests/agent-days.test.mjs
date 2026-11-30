@@ -97,8 +97,8 @@ test('day agents: «Новый» for NEW_DAYS days, the path is in the sitemap l
   const page = readFileSync('src/app/[locale]/ai-team/agent/[id]/page.tsx', 'utf8')
   assert.match(page, /\.\.\.dayAgentIds/)
   assert.match(page, /DayAgentPage/)
-  assert.match(readFileSync('src/app/[locale]/ai-team/page.tsx', 'utf8'), /newDayAgents\(\)/)
-  assert.match(readFileSync('src/components/home-agents.tsx', 'utf8'), /newDayAgents\(\)/)
+  assert.match(readFileSync('src/app/[locale]/ai-team/page.tsx', 'utf8'), /latestNewDayAgents\(\)/)
+  assert.match(readFileSync('src/components/home-agents.tsx', 'utf8'), /latestNewDayAgents\(\)/)
   assert.match(readFileSync('src/app/llms.txt/route.ts', 'utf8'), /dayAgents\.map/)
 })
 
