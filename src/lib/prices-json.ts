@@ -28,6 +28,7 @@ export function pricesJson(pricing: Pricing, updatedAt: string = PRICES_UPDATED_
     // `byokMonthly` with the client's own API key. One agent, the team discount (percent off the sum of its agents)
     // and the AI company's extra per employee above five.
     agentSubscription: agentSubscriptionOf(pricing),
+    agentTypePrices: pricing.agentTypePrices,
     teamDiscountPercent: pricing.teamDiscount,
     companyPerEmployee: pricing.companyPerEmployee,
     // DEPRECATED: Dono and Polly are no longer sold; kept while HQ's schema still requires them.

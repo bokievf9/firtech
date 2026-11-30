@@ -63,5 +63,5 @@ test('/ai-team: the explorer has a «Популярные» chip first and #agen
   const ex = read('src/components/ai-team/agent-explorer.tsx')
   assert.match(ex, /items=\{\[\{ id: 'popular'/)
   assert.match(ex, /#agents/)
-  assert.match(read('src/app/[locale]/ai-team/page.tsx'), /popularIds=\{popularAgentIds\}/)
+  assert.match(read('src/app/[locale]/ai-team/page.tsx'), /popularIds=\{\[\.\.\.newDayAgents\(\)\.map\(\(a\) => a\.id\), \.\.\.popularAgentIds\]\}/)
 })

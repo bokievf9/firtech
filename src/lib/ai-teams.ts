@@ -2,6 +2,7 @@ import type { Dict } from '@/content'
 import type { Locale } from './i18n'
 import { productBuild } from './products'
 import { encodeBuild } from './builder'
+import { dayAgentPaths } from './day-agents'
 import { startAgent } from './builder-agent'
 import { popularAgentIds as popularIds, type StandaloneAgentId } from './agent-ids'
 import { agentSubscriptionOf, defaultPricing, teamSubscription, type Pricing, type Subscription, type TeamSubscription } from './pricing'
@@ -129,7 +130,7 @@ export const agentPaths = agentIds.map(agentPath)
 // [a-z0-9_-], 40 characters), so the owner sees which agent the lead asked about.
 export const agentSource = (id: AgentId) => `agent-${id}`.slice(0, 40)
 
-export const allAiTeamPaths = [...aiTeamPaths, ...agentPaths]
+export const allAiTeamPaths = [...aiTeamPaths, ...agentPaths, ...dayAgentPaths]
 
 // Prices of the subscription model (owner 2026-11-22), all from the live pricing: a team is the sum of its agents
 // minus the team discount, an agent has its own subscription. The `company` team is the AI company product and has no

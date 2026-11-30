@@ -29,7 +29,9 @@ import {
   isAgentId,
   type AgentId,
 } from '@/lib/ai-teams'
+import { DayAgentPage } from '@/components/ai-team/day-agent-page'
 import { buttonClass } from '@/lib/cn'
+import { dayAgentCopy, dayAgentIds, dayAgentPath, isDayAgentId } from '@/lib/day-agents'
 import { guaranteeCtx } from '@/lib/guarantee'
 import { getPricing } from '@/lib/pricing-store'
 import { isLocale, locales } from '@/lib/i18n'
@@ -39,16 +41,16 @@ import { siteUrl } from '@/lib/site'
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => agentIds.map((id) => ({ locale, id })))
+  return locales.flatMap((locale) => [...agentIds, ...dayAgentIds].map((id) => ({ locale, id })))
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<'/[locale]/ai-team/agent/[id]'>): Promise<Metadata> {
   const { locale, id } = await params
-  if (!isLocale(locale) || !isAgentId(id)) return {}
-  const page = agentCopy(id, getDict(locale))
-  const path = agentPath(id)
+  if (!isLocale(locale) || !(isAgentId(id) || isDayAgentId(id))) return {}
+  const page = isDayAgentId(id) ? dayAgentCopy(id, locale) : agentCopy(id as AgentId, getDict(locale))
+  const path = isDayAgentId(id) ? dayAgentPath(id) : agentPath(id as AgentId)
   return {
     title: page.metaTitle,
     description: page.metaDescription,
@@ -68,9 +70,11 @@ export async function generateMetadata({
 
 export default async function AgentOfferPage({ params }: PageProps<'/[locale]/ai-team/agent/[id]'>) {
   const { locale, id } = await params
-  if (!isLocale(locale) || !isAgentId(id)) notFound()
+  if (!isLocale(locale) || !(isAgentId(id) || isDayAgentId(id))) notFound()
   const dict = getDict(locale)
-  const guarantee = guaranteeCtx(dict, locale, await getPricing())
+  const pricing = await getPricing()
+  const guarantee = guaranteeCtx(dict, locale, pricing)
+  if (!isAgentId(id)) return <DayAgentPage id={id} locale={locale} dict={dict} pricing={pricing} guarantee={guarantee} />
   const t = dict.aiTeams
   const ta = t.agents
   const page = agentCopy(id, dict)

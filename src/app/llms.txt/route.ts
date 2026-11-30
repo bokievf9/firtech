@@ -1,5 +1,6 @@
 import { getDict } from '@/content'
 import { guaranteeLine } from '@/lib/guarantee'
+import { dayAgentPath, dayAgents } from '@/lib/day-agents'
 import { agentOffers, agentPath, aiTeamIds, aiTeamPath, aiTeamsPath } from '@/lib/ai-teams'
 import { formatUsd, type Pricing } from '@/lib/pricing'
 import { getPricing } from '@/lib/pricing-store'
@@ -42,6 +43,7 @@ export async function GET() {
         const item = dict.aiTeams.items[id]
         return `- ${item.title}: ${item.promise} ${siteUrl}/${locale}${aiTeamPath(id)}`
       }),
+      ...dayAgents.map((a) => `- ${a.copy[locale].name}: ${a.copy[locale].promise} ${siteUrl}/${locale}${dayAgentPath(a.id)}`),
       ...agentOffers.map((a) => {
         const item = dict.aiTeams.agents.items[a.id]
         return `- ${item.title}: ${item.promise} ${siteUrl}/${locale}${agentPath(a.id)}`

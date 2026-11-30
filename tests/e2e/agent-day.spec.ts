@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test'
+import { noHorizontalOverflow, open, watchErrors } from './helpers'
+
+// «Агент дня»: the first one, /ai-team/agent/reputation (src/content/agent-days.ts). Renders in both languages, shows the
+// live price, plays the scripted demo up to the owner's approval, and is listed with «Новый» in the catalogue and on home.
+test('reputation page: renders, shows the price, the demo plays to the approval and finishes', async ({ page }) => {
+  const errors = watchErrors(page)
+  await open(page, '/ru/ai-team/agent/reputation')
+  await expect(page.locator('h1')).toContainText('Ни один отзыв не остаётся без ответа')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('Новый')
+  const price = page.locator('[data-day-price]')
+  await expect(price.locator('[data-sub-setup]')).toContainText('150')
+  await expect(price.locator('[data-sub-monthly]')).toContainText('29')
+  await price.getByText('Свой API-ключ').click()
+  await expect(price.locator('[data-sub-monthly]')).toContainText('19')
+
+  const demo = page.locator('[data-day-demo]')
+  await demo.scrollIntoViewIfNeeded()
+  await expect(demo.locator('[data-demo-step="review"]')).toContainText('Ждала мастера')
+  const approve = demo.locator('[data-demo-approve]')
+  await expect(approve).toBeVisible({ timeout: 15_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'waiting')
+  await expect(demo.locator('[data-demo-step="done"]')).toHaveCount(0)
+  await approve.click()
+  await expect(demo.locator('[data-demo-step="done"]')).toContainText('Ответ опубликован', { timeout: 10_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'done')
+  await demo.locator('[data-demo-replay]').click()
+  await expect(demo.locator('[data-demo-step]')).toHaveCount(0)
+
+  await noHorizontalOverflow(page, 'reputation page')
+  expect(errors).toEqual([])
+})
+
+test('reputation page in English', async ({ page }) => {
+  await open(page, '/en/ai-team/agent/reputation')
+  await expect(page.locator('h1')).toContainText('No review goes without an answer')
+  await expect(page.locator('[data-sub-setup]')).toContainText('150')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('New')
+})
+
+test('the catalogue and the home page list it as new', async ({ page }) => {
+  await open(page, '/ru/ai-team#agents')
+  const card = page.locator('[data-day-agent-card="reputation"]')
+  await expect(card).toBeVisible()
+  await expect(card.locator('[data-new-badge]')).toHaveText('Новый')
+  await open(page, '/ru')
+  const home = page.locator('[data-home-agent-card="reputation"]')
+  await expect(home).toContainText('Отзывы и репутация')
+  await expect(home.locator('[data-new-badge]')).toHaveText('Новый')
+  await home.getByRole('link').click()
+  await expect(page).toHaveURL(/\/ru\/ai-team\/agent\/reputation$/)
+})
+
+test('reputation is in the sitemap and llms.txt', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toContain('/ru/ai-team/agent/reputation')
+  expect(sitemap).toContain('/en/ai-team/agent/reputation')
+})

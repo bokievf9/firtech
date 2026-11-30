@@ -2,6 +2,7 @@ import { ArrowRight } from '@phosphor-icons/react/ssr'
 import Link from 'next/link'
 import type { Dict } from '@/content'
 import { agentBuilderHref, agentCopy, agentPath, popularAgentIds } from '@/lib/ai-teams'
+import { dayAgentPath, dayAgentPrice, dayAgentUi, newDayAgents } from '@/lib/day-agents'
 import { agentChannelIds } from '@/lib/agent-ids'
 import { channelName, publicChannels } from '@/lib/channels'
 import { buttonClass, cn } from '@/lib/cn'
@@ -15,6 +16,7 @@ import { siteUrl } from '@/lib/site'
 import { IntegrationsList } from './integrations-list'
 import { JsonLd } from './json-ld'
 import { CardStack } from './motion/card-stack'
+import { Badge } from './ui'
 import { SectionHeader } from './ui/section'
 
 // «Самые нужные агенты» (#agents, right after the products): the six most asked-for agents plus Personal AI as a
@@ -81,6 +83,27 @@ export async function HomeAgents({ locale, dict }: { locale: Locale; dict: Dict 
                       {t.build}
                     </Link>
                   </div>
+              </div>
+            </li>
+          )
+        })}
+        {newDayAgents().map((agent) => {
+          const copy = agent.copy[locale]
+          const price = dayAgentPrice(agent.id, pricing)
+          return (
+            <li key={agent.id} data-home-agent-card={agent.id} data-home-agent-new className="w-[82%] shrink-0 snap-start sm:w-[55%] lg:col-span-3 lg:w-auto">
+              <div className="relative flex h-full flex-col gap-4 rounded-card border border-hairline border-accent-text/30 bg-[linear-gradient(160deg,var(--color-pine),var(--color-surface)_68%)] p-card lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <p className="flex items-center gap-2">
+                    <Badge data-new-badge>{dayAgentUi[locale].newBadge}</Badge>
+                  </p>
+                  <h3 className="mt-2 text-title-3 font-semibold">{copy.name}</h3>
+                  <p className="mt-2 max-w-[60ch] text-callout text-muted">{copy.headline}</p>
+                  <p className="mt-3 font-mono text-callout text-fg">{fromLine(price.setup, price.monthly, locale)}</p>
+                </div>
+                <Link href={`/${locale}${dayAgentPath(agent.id)}`} data-cta={`home_agents_${agent.id}`} className={buttonClass('primary', 'md')}>
+                  {t.view}
+                </Link>
               </div>
             </li>
           )

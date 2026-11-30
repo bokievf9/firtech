@@ -2639,3 +2639,16 @@ body > header {
   animation: none !important;
 }
 /* ===== end loud pass ===== */
+
+/* Day-agent demo (components/ai-team/day-agent-demo.tsx): each bubble arrives 8 px up from scale 0.97. */
+@keyframes demo-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-step-in {
+    animation: demo-step-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}

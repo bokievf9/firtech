@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { dayAgents } from '../content/agent-days'
 import en from '../content/en'
 import {
   agentPlanList,
@@ -55,6 +56,7 @@ const planNames: Record<string, string> = {
   polly: 'Founder case plan B (not sold)',
   content: 'Content on autopilot',
 }
+const dayAgentNames: Record<string, string> = Object.fromEntries(dayAgents.map((a) => [a.id, a.copy.en.name]))
 const stageTitleRu: Record<string, string> = {}
 
 type Leaf = [string, number]
@@ -104,6 +106,12 @@ function field(path: string, def: number): PriceField {
         ...usd, unit: key === 'setup' ? 'usd' : 'usd_month', step: 5,
       }
     }
+    case 'agentTypePrices':
+      return {
+        path, def, group: 'plans', section: `Agent: ${dayAgentNames[a] ?? a}`,
+        label: b === 'setup' ? 'Setup' : b === 'byokMonthly' ? 'Per month with your own API key' : 'Per month',
+        ...usd, unit: b === 'setup' ? 'usd' : 'usd_month', step: 5,
+      }
     case 'agentAddons':
       return {
         path, def, group: 'plans', section: planNames.agent ?? 'agent',
@@ -196,8 +204,10 @@ export const badTemplates = (p: Pricing) => stageTemplateIds.filter((id) => shar
 
 // Subscriptions whose own-key monthly fee is above the normal monthly fee (an own key must never cost more).
 export const subscriptionPaths = ['personalPlans.basic', 'personalPlans.plus', 'personalPlans.max', 'companyPlan.company', 'agentSubscription'] as const
+// The daily agent types' own subscriptions are checked the same way.
+const typeSubscriptionPaths = Object.keys(defaultPricing.agentTypePrices).map((id) => `agentTypePrices.${id}`)
 export const badSubscriptions = (p: Pricing): string[] =>
-  subscriptionPaths.filter((path) => {
+  [...subscriptionPaths, ...typeSubscriptionPaths].filter((path) => {
     const s = getAt(p, path) as { monthly: number; byokMonthly: number }
     return s.byokMonthly > s.monthly
   })

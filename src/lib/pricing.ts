@@ -82,6 +82,9 @@ export type Pricing = {
   // of its agents minus `teamDiscount` percent; the AI company adds `companyPerEmployee` a month for every employee
   // above `companyIncludedStaff` (a fact of the offer, not a price).
   agentSubscription: Subscription
+  // Agent types of the daily catalogue (src/content/agent-days.ts, docs/agent-of-the-day.md): each has its own value-based
+  // subscription keyed by its id; a type without an entry falls back to `agentSubscription` (`dayAgentPrice`).
+  agentTypePrices: Record<string, Subscription>
   // The two optional one-time add-ons of the «one agent» builder path (owner 2026-11-24: cheaper than the
   // automation add-ons): importing the client's knowledge, and training the team.
   agentAddons: { knowledge: number; training: number }
@@ -139,6 +142,9 @@ export const defaultPricing: Pricing = {
   // employee above five, the own-key monthly is about 30% lower.
   companyPlan: { company: { setup: 1490, monthly: 149, byokMonthly: 104 } },
   agentSubscription: { setup: 220, monthly: 39, byokMonthly: 19 },
+  // Owner 2026-12-01: one new agent type a day. `reputation` is a small agent that is cheap to run and fits every
+  // niche, so it sells below the generic agent: 150 setup + 29 a month (19 with the client's own key).
+  agentTypePrices: { reputation: { setup: 150, monthly: 29, byokMonthly: 19 } },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,
   companyPerEmployee: 9,

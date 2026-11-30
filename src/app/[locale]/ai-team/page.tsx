@@ -6,7 +6,8 @@ import { CardStack } from '@/components/motion/card-stack'
 import { TitleReveal } from '@/components/motion/title-reveal'
 import { TourDot } from '@/components/motion/tour-dot'
 import { AgentExplorer } from '@/components/ai-team/agent-explorer'
-import { AgentCard } from '@/components/ai-team/agent-list'
+import { dayAgentPath, dayAgents, newDayAgents } from '@/lib/day-agents'
+import { AgentCard, DayAgentCard } from '@/components/ai-team/agent-list'
 import { ChannelsRow } from '@/components/ai-team/channels-row'
 import { TeamGlyph } from '@/components/ai-team/team-parts'
 import { FiraFlat } from '@/components/fira/fira-flat'
@@ -94,12 +95,10 @@ export default async function AiTeamPage({ params }: PageProps<'/[locale]/ai-tea
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: t.agents.sectionTitle,
-    itemListElement: agentOffers.map((agent, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: t.agents.items[agent.id].title,
-      url: `${siteUrl}/${locale}${agentPath(agent.id)}`,
-    })),
+    itemListElement: [
+      ...dayAgents.map((agent) => ({ name: agent.copy[locale].name, url: `${siteUrl}/${locale}${dayAgentPath(agent.id)}` })),
+      ...agentOffers.map((agent) => ({ name: t.agents.items[agent.id].title, url: `${siteUrl}/${locale}${agentPath(agent.id)}` })),
+    ].map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
   }
 
   return (
@@ -239,13 +238,20 @@ export default async function AiTeamPage({ params }: PageProps<'/[locale]/ai-tea
             label={t.agents.filterLabel}
             allLabel={t.agents.allLabel}
             popularLabel={t.agents.popularLabel}
-            popularIds={popularAgentIds}
+            popularIds={[...newDayAgents().map((a) => a.id), ...popularAgentIds]}
             teams={aiTeamIds.map((id) => ({ id, name: t.items[id].title }))}
-            cards={agentOffers.map((agent) => ({
-              id: agent.id,
-              team: agent.dept,
-              node: <AgentCard id={agent.id} locale={locale} dict={dict} />,
-            }))}
+            cards={[
+              ...dayAgents.map((agent) => ({
+                id: agent.id,
+                team: agent.dept,
+                node: <DayAgentCard id={agent.id} locale={locale} dict={dict} />,
+              })),
+              ...agentOffers.map((agent) => ({
+                id: agent.id,
+                team: agent.dept,
+                node: <AgentCard id={agent.id} locale={locale} dict={dict} />,
+              })),
+            ]}
           />
         </div>
       </Section>
