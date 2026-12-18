@@ -144,7 +144,12 @@ export const defaultPricing: Pricing = {
   agentSubscription: { setup: 220, monthly: 39, byokMonthly: 19 },
   // Owner 2026-12-01: one new agent type a day. `reputation` is a small agent that is cheap to run and fits every
   // niche, so it sells below the generic agent: 150 setup + 29 a month (19 with the client's own key).
-  agentTypePrices: { reputation: { setup: 150, monthly: 29, byokMonthly: 19 } },
+  // `tender-radar` (2026-12-18) sits above the generic 220 + 39: it finds contracts and needs portal integrations,
+  // so 260 setup + 49 a month (35 with the client's own key).
+  agentTypePrices: {
+    reputation: { setup: 150, monthly: 29, byokMonthly: 19 },
+    'tender-radar': { setup: 260, monthly: 49, byokMonthly: 35 },
+  },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,
   companyPerEmployee: 9,
