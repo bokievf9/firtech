@@ -509,6 +509,194 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'reactivation',
+    launch: '2026-12-21',
+    dept: 'sales',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Возврат клиентов и напоминания',
+        headline: 'Клиенты возвращаются, а не пропадают',
+        promise:
+          'Агент смотрит вашу клиентскую базу, находит тех, кому пора на следующий визит, и готовит каждому тёплое напоминание. Вы одобряете текст, и только после этого сообщение уходит клиенту.',
+        result: 'каждый день у вас на одобрении готовые напоминания тем, кому пора прийти, а раз в неделю приходит отчёт, кто вернулся',
+        metaTitle: 'ИИ-агент «Возврат клиентов»: напоминания клиникам, салонам и автосервисам | Fir Tech',
+        metaDescription:
+          'Агент находит клиентов, которым пора на повторный визит, готовит напоминания на ваше одобрение и показывает, кто вернулся. Для клиник, салонов и автосервисов Центральной Азии.',
+        niches: [
+          { id: 'clinic', name: 'Клиники и стоматологии', line: 'Профосмотр и чистка повторяются по графику. Агент напоминает вовремя и не касается диагнозов.' },
+          { id: 'salon', name: 'Салоны красоты', line: 'Стрижка, окрашивание, маникюр: у каждой услуги свой срок. Агент считает его по вашим правилам.' },
+          { id: 'auto', name: 'Автосервисы', line: 'Замена масла, сезонная смена шин, техосмотр. Клиент получает напоминание, пока не забыл.' },
+          { id: 'fitness', name: 'Студии и фитнес', line: 'Клиент пропал на пару недель. Агент мягко напомнит о себе до того, как он уйдёт совсем.' },
+          { id: 'courses', name: 'Курсы и школы', line: 'Закончился один курс, пора предложить следующий. Агент напоминает, а выбирает клиент.' },
+        ],
+        pains: [
+          {
+            pain: 'Клиент приходил, остался доволен и просто забыл вернуться.',
+            fix: 'Агент знает срок по каждой услуге и готовит напоминание, когда он подходит.',
+          },
+          {
+            pain: 'Звонить всей базе вручную некому и некогда, поэтому не звонят никому.',
+            fix: 'Каждое утро вы получаете готовые тексты. Остаётся одобрить или поправить.',
+          },
+          {
+            pain: 'Рассылка всем подряд раздражает клиентов, часть из них отписывается.',
+            fix: 'Агент пишет только тем, кому пора, не чаще положенного срока, и никогда не пишет отказавшимся.',
+          },
+        ],
+        does: [
+          'Принимает список клиентов из файла или из вашей CRM: имя, контакт, дата последнего визита, услуга.',
+          'Считает, кому пора напомнить, по вашим правилам: у каждой услуги свой срок возврата.',
+          'Готовит каждому короткое тёплое напоминание по имени. Как записаться и предложение вписываете вы, агент их не придумывает.',
+          'Не пишет одному клиенту слишком часто и никогда не пишет тем, кто попросил не писать.',
+          'Отправляет сообщение только после вашего одобрения, через канал, который у вас подключён.',
+          'Раз в неделю присылает отчёт: сколько напоминаний ушло, кто вернулся, кому пора сейчас.',
+        ],
+        demo: {
+          title: 'Клиентка давно не была, агент готовит напоминание',
+          lead: 'Так выглядит одна минута из жизни агента. Это пример на вымышленной стоматологии и вымышленной клиентке, он проигрывается сам.',
+          example: 'Пример на вымышленной клинике',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'База клиентов · запись',
+              text: 'Мадина, профессиональная чистка зубов, последний визит около полугода назад. По правилам клиники повторная чистка раз в полгода.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Сегодня подготовил напоминания для клиентов, которым пора на повторный визит. Среди них Мадина. Пока вы не одобрите текст, ей ничего не уйдёт.',
+            },
+            {
+              kind: 'draft',
+              label: 'Напоминание клиентке',
+              text: 'Здравствуйте, Мадина! Пора на следующий визит в клинику «Улыбка» (чистка зубов). Запись по телефону, который указан у нас на сайте.',
+              approve: 'Одобрить напоминание',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Напоминание одобрено и отправлено через ваш канал. Если Мадина запишется, в недельном отчёте она будет среди вернувшихся.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Утро', text: 'Агент сверяет базу с правилами и готовит напоминания тем, кому пора.' },
+          { time: 'Перед обедом', text: 'Вы видите короткий список и тексты. Правите, что нужно, и одобряете.' },
+          { time: 'После одобрения', text: 'Сообщения уходят клиентам через ваш канал. Тем, кто отказался, не пишут.' },
+          { time: 'В течение дня', text: 'Клиенты отвечают и записываются у вас как обычно. Агент в переписку не вмешивается.' },
+          { time: 'Раз в неделю', text: 'Приходит отчёт: сколько напоминаний ушло и кто вернулся.' },
+        ],
+        integrations: ['Файл со списком клиентов', 'YCLIENTS', 'amoCRM', 'Информационная система клиники', 'Telegram, WhatsApp Business, SMS'],
+        alone: 'Читает базу, считает, кому пора, готовит тексты, ведёт учёт отправленного и присылает отчёт.',
+        waits: 'Клиенту ничего не уходит без вашего одобрения. Скидки, цены и обещания результата агент не называет: предложение вписываете вы.',
+        needs: [
+          'Список клиентов с датой последнего визита и услугой. Подойдёт выгрузка из вашей программы или таблица.',
+          'Сроки возврата по вашим услугам: через сколько обычно приходят снова.',
+          'Канал, которым вы уже пишете клиентам, и согласие клиентов получать сообщения.',
+          'Строка о том, как записаться, и предложение, если оно у вас есть. Их пишете вы.',
+        ],
+        faq: [
+          { q: 'Агент сам пишет клиентам?', a: 'Нет. Он готовит текст и показывает вам. Сообщение уходит только после вашего одобрения.' },
+          { q: 'Что если клиент попросил не писать?', a: 'Его отметка сохраняется, и агент больше не готовит ему напоминаний, даже если база обновится.' },
+          { q: 'Агент придумывает скидки?', a: 'Нет. Скидки и предложения вы пишете сами, агент только подставляет вашу строку в текст.' },
+          { q: 'Нужна ли CRM?', a: 'Нет. Для начала хватит таблицы или выгрузки. Подключение к CRM добавляем, когда будет доступ.' },
+        ],
+      },
+      en: {
+        name: 'Client return and reminders',
+        headline: 'Clients come back instead of drifting away',
+        promise:
+          'The agent looks through your client base, finds those who are due for the next visit and drafts a warm reminder for each. You approve the text, and only then does the message reach the client.',
+        result: 'every day you get ready reminders for the clients who are due to come back, and once a week a report shows who returned',
+        metaTitle: 'AI agent Client return: reminders for clinics, salons and car services | Fir Tech',
+        metaDescription:
+          'The agent finds clients who are due for a repeat visit, drafts reminders for your approval and shows who came back. For clinics, salons and car services in Central Asia.',
+        niches: [
+          { id: 'clinic', name: 'Clinics and dentists', line: 'Check-ups and cleaning repeat on a schedule. The agent reminds on time and never touches diagnoses.' },
+          { id: 'salon', name: 'Beauty salons', line: 'Haircut, colouring, manicure: each service has its own interval. The agent counts it by your rules.' },
+          { id: 'auto', name: 'Car services', line: 'Oil change, seasonal tyres, inspection. The client gets a reminder before they forget.' },
+          { id: 'fitness', name: 'Studios and fitness', line: 'A client has vanished for a couple of weeks. The agent gently reminds them before they leave for good.' },
+          { id: 'courses', name: 'Courses and schools', line: 'One course is over and it is time to offer the next. The agent reminds, the client chooses.' },
+        ],
+        pains: [
+          {
+            pain: 'A client came, was happy and simply forgot to return.',
+            fix: 'The agent knows the interval for each service and drafts a reminder when it comes.',
+          },
+          {
+            pain: 'Nobody has time to call the whole base by hand, so nobody is called.',
+            fix: 'Every morning you get ready texts. You only approve or edit.',
+          },
+          {
+            pain: 'A mailing to everyone annoys clients and some unsubscribe.',
+            fix: 'The agent writes only to those who are due, no more often than allowed, and never to those who opted out.',
+          },
+        ],
+        does: [
+          'Takes a client list from a file or your CRM: name, contact, date of the last visit, service.',
+          'Works out who is due by your rules: every service has its own return interval.',
+          'Drafts a short warm reminder with the client\'s name. How to book and the offer are written by you, the agent invents neither.',
+          'Never writes to one client too often and never to those who asked not to be written to.',
+          'Sends a message only after your approval, through the channel you have connected.',
+          'Once a week sends a report: how many reminders went out, who came back, who is due now.',
+        ],
+        demo: {
+          title: 'A client has not visited for a while, the agent drafts a reminder',
+          lead: 'This is one minute of the agent\'s work. The example uses an invented dental clinic and an invented client and plays by itself.',
+          example: 'Example with an invented clinic',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Client base · record',
+              text: 'Madina, professional teeth cleaning, last visit about six months ago. By the clinic\'s rules, cleaning repeats every six months.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'Today I prepared reminders for the clients who are due for a repeat visit. Madina is one of them. Nothing goes to her until you approve the text.',
+            },
+            {
+              kind: 'draft',
+              label: 'Reminder to the client',
+              text: 'Hello, Madina! It is about time for your next visit to the clinic Smile (teeth cleaning). To book, use the phone number on our site.',
+              approve: 'Approve the reminder',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The reminder is approved and sent through your channel. If Madina books, she will be among those who returned in the weekly report.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Morning', text: 'The agent checks the base against the rules and drafts reminders for those who are due.' },
+          { time: 'Before lunch', text: 'You see a short list and the texts. Edit what you need and approve.' },
+          { time: 'After approval', text: 'Messages go to clients through your channel. Those who opted out are not written to.' },
+          { time: 'During the day', text: 'Clients reply and book with you as usual. The agent does not join the conversation.' },
+          { time: 'Once a week', text: 'A report arrives: how many reminders went out and who came back.' },
+        ],
+        integrations: ['A file with the client list', 'YCLIENTS', 'amoCRM', 'A clinic information system', 'Telegram, WhatsApp Business, SMS'],
+        alone: 'Reads the base, works out who is due, drafts the texts, keeps track of what was sent and sends the report.',
+        waits: 'Nothing goes to a client without your approval. The agent names no discounts, prices or promised results: you write the offer.',
+        needs: [
+          'A client list with the date of the last visit and the service. An export from your software or a sheet will do.',
+          'Return intervals for your services: how long until clients usually come again.',
+          'The channel you already use to write to clients, and your clients\' consent to receive messages.',
+          'A line on how to book, and an offer if you have one. You write them.',
+        ],
+        faq: [
+          { q: 'Does the agent write to clients by itself?', a: 'No. It drafts the text and shows it to you. The message goes out only after your approval.' },
+          { q: 'What if a client asked not to be written to?', a: 'The mark stays, and the agent drafts no more reminders for that client, even when the base is refreshed.' },
+          { q: 'Does the agent invent discounts?', a: 'No. You write discounts and offers yourself, the agent only inserts your line into the text.' },
+          { q: 'Do I need a CRM?', a: 'No. A sheet or an export is enough to start. We add the CRM connection when access exists.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)

@@ -146,9 +146,11 @@ export const defaultPricing: Pricing = {
   // niche, so it sells below the generic agent: 150 setup + 29 a month (19 with the client's own key).
   // `tender-radar` (2026-12-18) sits above the generic 220 + 39: it finds contracts and needs portal integrations,
   // so 260 setup + 49 a month (35 with the client's own key).
+  // `reactivation` (2026-12-21) brings repeat revenue back and needs CRM and messenger access: 290 setup + 55 a month (39 own key).
   agentTypePrices: {
     reputation: { setup: 150, monthly: 29, byokMonthly: 19 },
     'tender-radar': { setup: 260, monthly: 49, byokMonthly: 35 },
+    reactivation: { setup: 290, monthly: 55, byokMonthly: 39 },
   },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,
