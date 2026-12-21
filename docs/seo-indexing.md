@@ -23,7 +23,7 @@ No account is needed: the key file proves ownership.
 - `INDEXNOW_KEY`, 32 hex characters (`openssl rand -hex 16`).
 - GitHub secret `INDEXNOW_KEY` in the `production` environment (the deploy step reads it), and the same value in
   `/var/www/firtech/shared/.env.production` on the VPS (the site serves it). Restart the app after adding it to the env file.
-- The site answers `GET /<key>.txt` with the key as text/plain (proxy rewrite to `/api/indexnow-key`); any other
+- The site answers `GET /<key>.txt` with the key as text/plain (rewrite in `next.config.ts` to `/api/indexnow-key`); any other
   `/<32 hex>.txt` is 404, and everything is 404 while the variable is unset. Check: `curl https://firtech.pro/<key>.txt`.
 - The deploy step "IndexNow" runs after the health check only when the secret is set and never fails the deploy.
 

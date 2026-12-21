@@ -33,6 +33,13 @@ const nextConfig: NextConfig = {
       { source: '/products/implementation', destination: '/ai-team', permanent: true },
     ]
   },
+  // IndexNow key file: /<32 hex>.txt is answered by /api/indexnow-key (404 unless it is the env key).
+  // A config rewrite, not a proxy rewrite (fix 2026-12-21): behind nginx the proxy saw the request as
+  // https (X-Forwarded-Proto), Next took the rewrite for an external URL, proxied to https://localhost
+  // and answered 500, so IndexNow refused every ping with 403. Tested in tests/indexnow.test.mjs.
+  async rewrites() {
+    return [{ source: '/:key([0-9a-f]{32}).txt', destination: '/api/indexnow-key/:key' }]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

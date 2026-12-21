@@ -1,5 +1,5 @@
 // IndexNow and search-engine verification helpers (SEO 2026-11-27).
-// The key file `/<key>.txt` is served by the proxy rewriting to /api/indexnow-key, which answers the
+// The key file `/<key>.txt` is served by a rewrite in next.config.ts to /api/indexnow-key, which answers the
 // key only when the requested name equals INDEXNOW_KEY (32 hex characters), 404 otherwise.
 
 const KEY_RE = /^[0-9a-f]{32}$/

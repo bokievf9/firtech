@@ -1,5 +1,6 @@
 // IndexNow key route, script batching/payload and verification metadata (SEO 2026-11-27).
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import path from 'node:path'
 import { test } from 'node:test'
@@ -23,13 +24,12 @@ registerHooks({
 })
 
 const KEY = 'a1b2c3d4e5f60718293a4b5c6d7e8f90'
-const { GET } = await import('../src/app/api/indexnow-key/route.ts')
+const { GET } = await import('../src/app/api/indexnow-key/[key]/route.ts')
 const { keyFromPath, verificationFromEnv } = await import('../src/lib/indexnow.ts')
-const { proxy } = await import('../src/proxy.ts')
-const { NextRequest } = await import('next/server.js')
+const { config } = await import('../src/proxy.ts')
 const script = await import('../scripts/ops/indexnow.mjs')
 
-const ask = (k) => GET(new Request(`https://firtech.pro/api/indexnow-key?k=${k}`))
+const ask = (k) => GET(new Request(`https://firtech.pro/api/indexnow-key/${k}`), { params: Promise.resolve({ key: k }) })
 
 test('key route answers the key only for the env key', async () => {
   const old = process.env.INDEXNOW_KEY
@@ -51,12 +51,16 @@ test('key route answers the key only for the env key', async () => {
   }
 })
 
-test('proxy rewrites /<key>.txt to the key route', async () => {
+test('next.config rewrites /<key>.txt to the key route, the proxy stays out of it', async () => {
   assert.equal(keyFromPath(`/${KEY}.txt`), KEY)
   assert.equal(keyFromPath('/robots.txt'), null)
   assert.equal(keyFromPath(`/x/${KEY}.txt`), null)
-  const res = await proxy(new NextRequest(`https://firtech.pro/${KEY}.txt`))
-  assert.match(res.headers.get('x-middleware-rewrite') ?? '', /\/api\/indexnow-key\?k=a1b2/)
+  // A proxy rewrite breaks behind nginx (https in X-Forwarded-Proto makes it an external proxy call, 500).
+  const { default: nextConfig } = await import('../next.config.ts')
+  const rules = await nextConfig.rewrites()
+  assert.deepEqual(rules, [{ source: '/:key([0-9a-f]{32}).txt', destination: '/api/indexnow-key/:key' }])
+  assert.ok(!config.matcher.some((m) => m.includes('txt')))
+  assert.doesNotMatch(readFileSync('src/proxy.ts', 'utf8'), /NextResponse\.rewrite/)
 })
 
 const sitemap = (n) =>
