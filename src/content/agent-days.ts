@@ -697,6 +697,194 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'tutor',
+    launch: '2026-12-22',
+    dept: 'support',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'ИИ-репетитор для школ',
+        headline: 'Ученики повторяют вовремя и не забывают пройденное',
+        promise:
+          'Агент берёт карточки вашего курса, для каждого ученика сам считает, что пора повторить, и готовит напоминание. Вы одобряете текст, и только после этого сообщение уходит ученику.',
+        result: 'ученики возвращаются к повторению в нужный день, а раз в неделю вы получаете отчёт, кто занимался и что забывают чаще всего',
+        metaTitle: 'ИИ-репетитор для школ и курсов: повторение по интервалам и напоминания | Fir Tech',
+        metaDescription:
+          'Агент ведёт интервальное повторение каждого ученика по карточкам вашего курса, готовит напоминания на ваше одобрение и присылает недельный отчёт. Для школ и курсов Центральной Азии.',
+        niches: [
+          { id: 'language', name: 'Языковые курсы', line: 'Слова и фразы забываются без повторения. Агент возвращает каждое слово ученику в тот день, когда оно начинает забываться.' },
+          { id: 'exam', name: 'Подготовка к экзаменам', line: 'Формулы, даты, определения. Карточки по вашей программе, а повторение расписано под каждого ученика.' },
+          { id: 'school', name: 'Частные школы и репетиторы', line: 'Вы ведёте урок, агент следит, чтобы изученное между уроками не терялось.' },
+          { id: 'kids', name: 'Детские центры', line: 'Напоминание можно получать родителю. Ребёнок занимается коротко, а вы видите, кто пропал.' },
+          { id: 'corporate', name: 'Корпоративное обучение', line: 'Правила, продукты, регламенты. Сотрудники повторяют их понемногу, а не раз в год перед проверкой.' },
+        ],
+        pains: [
+          {
+            pain: 'Ученик хорошо ответил на уроке, а через неделю уже не помнит.',
+            fix: 'Агент возвращает каждую карточку через растущие промежутки, как раз перед тем, как она забудется.',
+          },
+          {
+            pain: 'Напоминать каждому ученику вручную вы не успеваете.',
+            fix: 'Каждый день у вас готовые тексты для тех, кому пора заниматься. Остаётся одобрить.',
+          },
+          {
+            pain: 'Вы узнаёте, что ученик пропал, когда он уже ушёл с курса.',
+            fix: 'В недельном отчёте видно, кто давно не занимался и какие темы забывают чаще всего.',
+          },
+        ],
+        does: [
+          'Принимает карточки курса (вопрос и ответ) и список учеников из таблицы или из вашей платформы.',
+          'Для каждого ученика отдельно считает, какие карточки пора повторить, по методу интервального повторения.',
+          'Собирает короткое занятие на сегодня: сначала то, что пора повторить, потом несколько новых карточек.',
+          'Готовит ученику напоминание по имени. Где заниматься, указываете вы, агент ничего не придумывает.',
+          'Отправляет сообщение только после вашего одобрения и никогда не пишет тем, кто попросил не писать.',
+          'Раз в неделю присылает отчёт: кто занимался, сколько ответов, кто пропал, что забывают чаще всего.',
+        ],
+        demo: {
+          title: 'Ученица пропустила повторение, агент готовит напоминание',
+          lead: 'Так выглядит одна минута из жизни агента. Это пример на вымышленной языковой школе и вымышленной ученице, он проигрывается сам.',
+          example: 'Пример на вымышленной школе',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Карточки курса · ученица',
+              text: 'Мадина учит английские слова по теме «Путешествия». Десять карточек она уже проходила и по четырём из них пора повторить.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Сегодня подготовил напоминания ученикам, у которых накопились карточки на повторение. Среди них Мадина. Пока вы не одобрите текст, ей ничего не уйдёт.',
+            },
+            {
+              kind: 'draft',
+              label: 'Напоминание ученице',
+              text: 'Здравствуйте, Мадина! Пора на короткое повторение в школе «Лингва». Карточек на сегодня: 4. Заниматься можно в чате школы.',
+              approve: 'Одобрить напоминание',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Напоминание одобрено и отправлено через ваш канал. Ответы Мадины попадут в недельный отчёт.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Вечер', text: 'Агент сверяет карточки каждого ученика и находит тех, у кого накопилось повторение.' },
+          { time: 'Следом', text: 'Вы видите короткий список и тексты. Правите, что нужно, и одобряете.' },
+          { time: 'После одобрения', text: 'Напоминания уходят через ваш канал. Тем, кто отказался, не пишут.' },
+          { time: 'На занятии', text: 'Ученик отвечает на карточки, а агент записывает ответы и назначает следующий срок.' },
+          { time: 'Раз в неделю', text: 'Приходит отчёт: кто занимался, кто пропал и какие карточки забывают чаще всего.' },
+        ],
+        integrations: ['Таблица с карточками и учениками', 'Google Таблицы', 'Платформа курсов (GetCourse, Moodle)', 'Telegram, WhatsApp Business'],
+        alone: 'Хранит карточки, считает сроки повторения для каждого ученика, готовит тексты, записывает ответы и присылает отчёт.',
+        waits: 'Ученику ничего не уходит без вашего одобрения. Агент не обещает оценок и результатов экзамена и не придумывает ссылки и время занятий.',
+        needs: [
+          'Карточки вашего курса: вопрос и ответ. Подойдёт таблица, мы поможем превратить уроки в карточки.',
+          'Список учеников и канал, которым вы уже с ними общаетесь.',
+          'Согласие учеников или родителей получать напоминания.',
+          'Строка о том, где и как заниматься. Её пишете вы.',
+        ],
+        faq: [
+          { q: 'Агент сам пишет ученикам?', a: 'Нет. Он готовит текст и показывает вам. Сообщение уходит только после вашего одобрения.' },
+          { q: 'Это замена учителю?', a: 'Нет. Урок ведёте вы. Агент помогает ученикам не терять пройденное между уроками.' },
+          { q: 'Что если ученик не хочет получать сообщения?', a: 'Его отметка сохраняется, и агент больше не готовит ему напоминаний, даже если список учеников обновится.' },
+          { q: 'Нужна ли платформа курсов?', a: 'Нет. Для начала хватит таблицы с карточками. Подключение к платформе добавляем, когда будет доступ.' },
+        ],
+      },
+      en: {
+        name: 'AI tutor for schools',
+        headline: 'Students repeat on time and keep what they learned',
+        promise:
+          'The agent takes the cards of your course, works out for each student what is due for review and drafts a reminder. You approve the text, and only then does the message reach the student.',
+        result: 'students return to review on the right day, and once a week you get a report on who practised and what they forget most often',
+        metaTitle: 'AI tutor for schools and courses: spaced repetition and reminders | Fir Tech',
+        metaDescription:
+          'The agent runs spaced repetition for each student on the cards of your course, drafts reminders for your approval and sends a weekly report. For schools and courses in Central Asia.',
+        niches: [
+          { id: 'language', name: 'Language courses', line: 'Words and phrases fade without review. The agent returns each word to the student on the day it starts to fade.' },
+          { id: 'exam', name: 'Exam preparation', line: 'Formulas, dates, definitions. Cards follow your programme and the review is planned for each student.' },
+          { id: 'school', name: 'Private schools and tutors', line: 'You teach the lesson, the agent makes sure that what was learned between lessons is not lost.' },
+          { id: 'kids', name: 'Children\'s centres', line: 'The reminder can go to a parent. The child practises briefly and you see who has dropped off.' },
+          { id: 'corporate', name: 'Corporate training', line: 'Rules, products, regulations. Staff review them little by little, not once a year before a check.' },
+        ],
+        pains: [
+          {
+            pain: 'A student answered well in class and a week later no longer remembers.',
+            fix: 'The agent brings each card back after growing gaps, just before it is forgotten.',
+          },
+          {
+            pain: 'You have no time to remind every student by hand.',
+            fix: 'Every day you get ready texts for those who should practise. You only approve.',
+          },
+          {
+            pain: 'You learn that a student has dropped off when they have already left the course.',
+            fix: 'The weekly report shows who has not practised for a while and which topics are forgotten most often.',
+          },
+        ],
+        does: [
+          'Takes the course cards (question and answer) and the student list from a sheet or your platform.',
+          'Works out for each student separately which cards are due, by the method of spaced repetition.',
+          'Builds a short session for today: first what is due for review, then a few new cards.',
+          'Drafts a reminder with the student\'s name. Where to practise is written by you, the agent invents nothing.',
+          'Sends a message only after your approval and never writes to those who asked not to be written to.',
+          'Once a week sends a report: who practised, how many answers, who dropped off, what is forgotten most often.',
+        ],
+        demo: {
+          title: 'A student skipped her review, the agent drafts a reminder',
+          lead: 'This is one minute of the agent\'s work. The example uses an invented language school and an invented student and plays by itself.',
+          example: 'Example with an invented school',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Course cards · student',
+              text: 'Madina learns English words on the topic Travel. She has already gone through ten cards and four of them are due for review.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'Today I prepared reminders for the students who have cards waiting for review. Madina is one of them. Nothing goes to her until you approve the text.',
+            },
+            {
+              kind: 'draft',
+              label: 'Reminder to the student',
+              text: 'Hello, Madina! Time for a short review at the school Lingva. Cards for today: 4. You can practise in the school chat.',
+              approve: 'Approve the reminder',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The reminder is approved and sent through your channel. Madina\'s answers will appear in the weekly report.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Evening', text: 'The agent checks every student\'s cards and finds those with review piling up.' },
+          { time: 'Right after', text: 'You see a short list and the texts. Edit what you need and approve.' },
+          { time: 'After approval', text: 'Reminders go out through your channel. Those who opted out are not written to.' },
+          { time: 'At practice', text: 'The student answers the cards, and the agent records the answers and sets the next date.' },
+          { time: 'Once a week', text: 'A report arrives: who practised, who dropped off and which cards are forgotten most often.' },
+        ],
+        integrations: ['A sheet with cards and students', 'Google Sheets', 'A course platform (GetCourse, Moodle)', 'Telegram, WhatsApp Business'],
+        alone: 'Keeps the cards, works out the review dates for each student, drafts the texts, records the answers and sends the report.',
+        waits: 'Nothing goes to a student without your approval. The agent promises no marks or exam results and invents no links or lesson times.',
+        needs: [
+          'The cards of your course: question and answer. A sheet will do, we help turn lessons into cards.',
+          'A list of students and the channel you already use with them.',
+          'Consent of students or parents to receive reminders.',
+          'A line on where and how to practise. You write it.',
+        ],
+        faq: [
+          { q: 'Does the agent write to students by itself?', a: 'No. It drafts the text and shows it to you. The message goes out only after your approval.' },
+          { q: 'Does it replace the teacher?', a: 'No. You teach the lesson. The agent helps students keep what they learned between lessons.' },
+          { q: 'What if a student does not want messages?', a: 'The mark stays, and the agent drafts no more reminders for that student, even when the student list is refreshed.' },
+          { q: 'Do I need a course platform?', a: 'No. A sheet with cards is enough to start. We add the platform connection when access exists.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)

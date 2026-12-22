@@ -151,6 +151,7 @@ export const defaultPricing: Pricing = {
     reputation: { setup: 150, monthly: 29, byokMonthly: 19 },
     'tender-radar': { setup: 260, monthly: 49, byokMonthly: 35 },
     reactivation: { setup: 290, monthly: 55, byokMonthly: 39 },
+    tutor: { setup: 240, monthly: 45, byokMonthly: 32 },
   },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,

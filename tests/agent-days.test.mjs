@@ -74,6 +74,7 @@ test('day agents: the price is a pricing default, editable, and the page and the
   assert.deepEqual(defaultPricing.agentTypePrices.reputation, { setup: 150, monthly: 29, byokMonthly: 19 })
   assert.deepEqual(defaultPricing.agentTypePrices['tender-radar'], { setup: 260, monthly: 49, byokMonthly: 35 })
   assert.deepEqual(defaultPricing.agentTypePrices.reactivation, { setup: 290, monthly: 55, byokMonthly: 39 })
+  assert.deepEqual(defaultPricing.agentTypePrices.tutor, { setup: 240, monthly: 45, byokMonthly: 32 })
   // an unknown type falls back to the generic agent subscription
   assert.deepEqual(lib.dayAgentPrice('nope'), defaultPricing.agentSubscription)
 })
@@ -105,7 +106,18 @@ test('reactivation: the third day agent', () => {
   assert.equal(a.trust, 'propose')
   assert.equal(a.copy.ru.name, 'Возврат клиентов и напоминания')
   assert.equal(a.copy.en.name, 'Client return and reminders')
-  assert.equal(lib.latestNewDayAgents(1, new Date('2026-12-21T09:00:00Z'))[0].id, 'reactivation')
+  // the next day's launch already counts as new from the evening before (age > -1), so it is among the new ones, not the only one
+  assert.ok(lib.newDayAgents(new Date('2026-12-21T09:00:00Z')).some((x) => x.id === 'reactivation'))
+})
+
+test('tutor: the fourth day agent', () => {
+  const a = lib.dayAgent('tutor')
+  assert.equal(a.launch, '2026-12-22')
+  assert.equal(a.dept, 'support')
+  assert.equal(a.trust, 'propose')
+  assert.equal(a.copy.ru.name, 'ИИ-репетитор для школ')
+  assert.equal(a.copy.en.name, 'AI tutor for schools')
+  assert.equal(lib.latestNewDayAgents(1, new Date('2026-12-22T09:00:00Z'))[0].id, 'tutor')
 })
 
 test('day agents: «Новый» for NEW_DAYS days, the path is in the sitemap list, the page and the catalogue read the list', () => {
