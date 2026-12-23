@@ -78,6 +78,7 @@ export const PUBLIC_PAGES = [
   '/ai-team/agent/tender-radar',
   '/ai-team/agent/reactivation',
   '/ai-team/agent/tutor',
+  '/ai-team/agent/realty',
   '/terms',
   '/privacy',
   '/pay/FT-2026-001?k=demo',

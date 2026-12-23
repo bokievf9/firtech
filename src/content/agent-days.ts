@@ -885,6 +885,194 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'realty',
+    launch: '2026-12-23',
+    dept: 'sales',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Агент недвижимости',
+        headline: 'Каждый новый объект находит своего клиента, пока вы заняты показами',
+        promise:
+          'Агент сверяет объекты вашего агентства с запросами покупателей и арендаторов и для каждого клиента готовит подборку из подходящих. Вы одобряете текст, и только после этого подборка уходит клиенту.',
+        result: 'клиенты узнают о подходящем объекте в тот же день, а раз в неделю вы получаете отчёт и видите, под какие запросы у вас нет ни одного объекта',
+        metaTitle: 'ИИ-агент для агентства недвижимости: подбор объектов под запрос клиента | Fir Tech',
+        metaDescription:
+          'Агент сверяет объекты агентства с запросами клиентов по району, комнатам и цене, готовит подборки на ваше одобрение и присылает недельный отчёт. Для агентств Центральной Азии.',
+        niches: [
+          { id: 'sale', name: 'Продажа квартир и домов', line: 'Новый объект сразу сверяется со всеми ждущими покупателями. Остаётся одобрить подборку.' },
+          { id: 'rent', name: 'Долгосрочная аренда', line: 'Арендаторы ищут быстро. Подборка уходит им, пока объект ещё свободен.' },
+          { id: 'new', name: 'Новостройки и застройщики', line: 'Для каждого клиента отбираются подходящие планировки и этажи из вашего списка.' },
+          { id: 'solo', name: 'Частные риелторы', line: 'Вы один на всё. Агент следит за базой запросов и не даёт клиенту потеряться.' },
+          { id: 'commercial', name: 'Коммерческая недвижимость', line: 'Офисы и помещения подбираются под район и бюджет арендатора.' },
+        ],
+        pains: [
+          {
+            pain: 'Появился хороший объект, а вы не вспомнили, кому он подойдёт.',
+            fix: 'Агент сверяет каждый новый объект со всей базой запросов и находит клиентов, которым он подходит.',
+          },
+          {
+            pain: 'Подборки клиентам вы собираете вручную и откладываете на потом.',
+            fix: 'Каждый день у вас готовые тексты с объектами. Цены и параметры берутся из вашей базы, а не придумываются.',
+          },
+          {
+            pain: 'Вы не видите, каких объектов вам не хватает.',
+            fix: 'В недельном отчёте перечислены запросы, под которые у агентства нет ни одного объекта.',
+          },
+        ],
+        does: [
+          'Принимает объекты (продажа и аренда) и запросы клиентов из таблицы, портала или CRM.',
+          'Сверяет их по простым правилам: тип сделки, район, число комнат и потолок цены. Решает код, а не догадка модели.',
+          'Не предлагает клиенту дважды один и тот же объект и не пишет тем, кто попросил не писать.',
+          'Готовит подборку: короткое вступление и строки объектов с параметрами и ценой из вашей базы.',
+          'Отправляет подборку только после вашего одобрения, через ваш канал.',
+          'Раз в неделю присылает отчёт: новые объекты, запросы, подборки и запросы без подходящих объектов.',
+        ],
+        demo: {
+          title: 'Появился новый объект, агент находит клиента и готовит подборку',
+          lead: 'Так выглядит одна минута из жизни агента. Это пример на вымышленном агентстве и вымышленной клиентке, он проигрывается сам.',
+          example: 'Пример на вымышленном агентстве',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Новый объект · запрос клиента',
+              text: 'В базе агентства «Дом Плюс» появилась двухкомнатная квартира в центре для аренды. У Азизы в запросе: аренда, центр, две или три комнаты, бюджет до потолка, который она назвала.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Нашёл клиента для нового объекта: Азиза. Ей этот объект ещё не показывали. Пока вы не одобрите текст, ей ничего не уйдёт.',
+            },
+            {
+              kind: 'draft',
+              label: 'Подборка клиентке',
+              text: 'Здравствуйте, Азиза! В «Дом Плюс» появились варианты под ваш запрос:\n• Квартира у парка: 2-комн., 54 м², Центр. Цена из вашей базы.\nЗаписаться на просмотр можно у менеджера.',
+              approve: 'Одобрить подборку',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Подборка одобрена и отправлена через ваш канал. Этот объект больше не будет предложен Азизе второй раз.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Утро', text: 'Агент забирает свежие объекты и новые запросы из вашей таблицы или CRM.' },
+          { time: 'Следом', text: 'Сверяет их и находит клиентов, которым подходят новые объекты.' },
+          { time: 'К десяти часам', text: 'Вы видите короткий список подборок. Правите текст и одобряете.' },
+          { time: 'После одобрения', text: 'Подборки уходят через ваш канал. Тем, кто отказался, не пишут.' },
+          { time: 'Раз в неделю', text: 'Приходит отчёт: сколько объектов и запросов, сколько подборок и каких объектов не хватает.' },
+        ],
+        integrations: ['Таблица с объектами и запросами', 'Google Таблицы', 'Портал объявлений агентства (Krisha.kz, OLX)', 'CRM (amoCRM, Bitrix24)', 'Telegram, WhatsApp Business'],
+        alone: 'Хранит объекты и запросы, сверяет их по правилам, готовит подборки, не повторяется и присылает отчёт.',
+        waits: 'Клиенту ничего не уходит без вашего одобрения. Агент не называет цену сам, не обещает сделку и не придумывает адреса, время показов и ссылки.',
+        needs: [
+          'Объекты агентства: тип сделки, район, комнаты, цена. Подойдёт таблица или выгрузка с портала.',
+          'Запросы клиентов: что ищут, где и до какого бюджета, и как с ними связаться.',
+          'Согласие клиентов получать сообщения от агентства.',
+          'Строка о том, как записаться на просмотр. Её пишете вы.',
+        ],
+        faq: [
+          { q: 'Агент сам пишет клиентам?', a: 'Нет. Он готовит подборку и показывает вам. Сообщение уходит только после вашего одобрения.' },
+          { q: 'Он собирает чужие объявления?', a: 'Нет. Агент работает только с объектами вашего агентства, которые вы ему передаёте.' },
+          { q: 'Откуда в подборке цена?', a: 'Из вашей базы объектов. Агент ничего не оценивает и не называет цену от себя.' },
+          { q: 'Что если клиент не хочет сообщений?', a: 'Его отметка сохраняется, и агент больше не готовит ему подборок, даже если список запросов обновится.' },
+        ],
+      },
+      en: {
+        name: 'Real estate agent',
+        headline: 'Every new listing finds its client while you are busy with viewings',
+        promise:
+          'The agent matches your agency\'s listings with the requests of buyers and tenants and drafts a selection of fitting ones for each client. You approve the text, and only then does the selection reach the client.',
+        result: 'clients hear about a fitting listing the same day, and once a week you get a report and see which requests have no listing at all',
+        metaTitle: 'AI agent for a real estate agency: match listings to client requests | Fir Tech',
+        metaDescription:
+          'The agent matches agency listings to client requests by district, rooms and price, drafts selections for your approval and sends a weekly report. For agencies in Central Asia.',
+        niches: [
+          { id: 'sale', name: 'Sale of flats and houses', line: 'A new listing is checked against every waiting buyer at once. You only approve the selection.' },
+          { id: 'rent', name: 'Long-term rent', line: 'Tenants search fast. The selection reaches them while the listing is still free.' },
+          { id: 'new', name: 'New builds and developers', line: 'For each client, fitting layouts and floors are picked from your list.' },
+          { id: 'solo', name: 'Independent agents', line: 'You do everything alone. The agent watches the request base and keeps clients from slipping away.' },
+          { id: 'commercial', name: 'Commercial property', line: 'Offices and premises are matched to the tenant\'s district and budget.' },
+        ],
+        pains: [
+          {
+            pain: 'A good listing appeared and you did not remember who it suits.',
+            fix: 'The agent checks every new listing against the whole base of requests and finds the clients it fits.',
+          },
+          {
+            pain: 'You build selections for clients by hand and put it off.',
+            fix: 'Every day you get ready texts with listings. Prices and parameters come from your base, not from guesses.',
+          },
+          {
+            pain: 'You cannot see which listings you are missing.',
+            fix: 'The weekly report names the requests for which the agency has no listing at all.',
+          },
+        ],
+        does: [
+          'Takes listings (sale and rent) and client requests from a sheet, a portal or a CRM.',
+          'Matches them by plain rules: deal type, district, number of rooms and price ceiling. Code decides, not a model\'s guess.',
+          'Never offers the same listing to a client twice and never writes to those who asked not to be written to.',
+          'Drafts a selection: a short opening and listing lines with parameters and price from your base.',
+          'Sends the selection only after your approval, through your channel.',
+          'Once a week sends a report: new listings, requests, selections and requests with no fitting listing.',
+        ],
+        demo: {
+          title: 'A new listing appears, the agent finds a client and drafts a selection',
+          lead: 'This is one minute of the agent\'s work. The example uses an invented agency and an invented client and plays by itself.',
+          example: 'Example with an invented agency',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'New listing · client request',
+              text: 'A two-room flat for rent in the centre appeared in the base of the agency Dom Plus. Aziza\'s request says: rent, centre, two or three rooms, a budget ceiling she named.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'Found a client for the new listing: Aziza. She has not been shown this listing yet. Nothing goes to her until you approve the text.',
+            },
+            {
+              kind: 'draft',
+              label: 'Selection for the client',
+              text: 'Hello, Aziza! Dom Plus has new options that fit your request:\n• Flat by the park: 2 rooms, 54 m², Centre. Price from your base.\nYou can book a viewing with the manager.',
+              approve: 'Approve the selection',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The selection is approved and sent through your channel. This listing will not be offered to Aziza a second time.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Morning', text: 'The agent picks up fresh listings and new requests from your sheet or CRM.' },
+          { time: 'Right after', text: 'Matches them and finds the clients that the new listings fit.' },
+          { time: 'By ten o\'clock', text: 'You see a short list of selections. Edit the text and approve.' },
+          { time: 'After approval', text: 'Selections go out through your channel. Those who opted out are not written to.' },
+          { time: 'Once a week', text: 'A report arrives: how many listings and requests, how many selections and which listings are missing.' },
+        ],
+        integrations: ['A sheet with listings and requests', 'Google Sheets', 'The agency\'s listing portal (Krisha.kz, OLX)', 'CRM (amoCRM, Bitrix24)', 'Telegram, WhatsApp Business'],
+        alone: 'Keeps listings and requests, matches them by rules, drafts selections, never repeats itself and sends the report.',
+        waits: 'Nothing goes to a client without your approval. The agent does not name a price itself, promise a deal or invent addresses, viewing times or links.',
+        needs: [
+          'The agency\'s listings: deal type, district, rooms, price. A sheet or a portal export will do.',
+          'Client requests: what they look for, where, up to what budget, and how to reach them.',
+          'Consent of clients to receive messages from the agency.',
+          'A line on how to book a viewing. You write it.',
+        ],
+        faq: [
+          { q: 'Does the agent write to clients by itself?', a: 'No. It drafts the selection and shows it to you. The message goes out only after your approval.' },
+          { q: 'Does it collect other people\'s ads?', a: 'No. The agent works only with your agency\'s listings that you give it.' },
+          { q: 'Where does the price in a selection come from?', a: 'From your listing base. The agent values nothing and names no price of its own.' },
+          { q: 'What if a client does not want messages?', a: 'The mark stays, and the agent drafts no more selections for that client, even when the request list is refreshed.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)
