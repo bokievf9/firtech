@@ -153,6 +153,7 @@ export const defaultPricing: Pricing = {
     reactivation: { setup: 290, monthly: 55, byokMonthly: 39 },
     tutor: { setup: 240, monthly: 45, byokMonthly: 32 },
     realty: { setup: 320, monthly: 59, byokMonthly: 42 },
+    'dm-manager': { setup: 300, monthly: 55, byokMonthly: 39 },
   },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,

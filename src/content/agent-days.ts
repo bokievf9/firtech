@@ -1073,6 +1073,194 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'dm-manager',
+    launch: '2026-12-24',
+    dept: 'sales',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Менеджер заявок в Instagram и WhatsApp',
+        headline: 'Каждое сообщение в директе получает ответ, а каждая заявка попадает к вам',
+        promise:
+          'Агент читает личные сообщения клиентов в Instagram и WhatsApp, понимает, о чём спрашивают, и готовит ответ из ваших готовых формулировок. Вы одобряете ответ, и только после этого он уходит клиенту. Запись и заказ сразу видны вам как заявки.',
+        result: 'клиенты получают ответ в том же чате, заявки не теряются среди переписок, а в недельном отчёте видно, какие вопросы задают чаще всего и на что у вас ещё нет готового ответа',
+        metaTitle: 'ИИ-менеджер заявок в Instagram и WhatsApp: ответы клиентам и заявки из директа | Fir Tech',
+        metaDescription:
+          'Агент отвечает клиентам в Instagram и WhatsApp вашими готовыми ответами после вашего одобрения, собирает заявки на запись и заказ и напоминает тем, кто замолчал. Для бизнеса Центральной Азии.',
+        niches: [
+          { id: 'beauty', name: 'Салоны красоты и барбершопы', line: 'Клиенты пишут в директ про цену и запись. Каждый вопрос получает ответ, а запись становится заявкой.' },
+          { id: 'clinic', name: 'Клиники и кабинеты', line: 'Вопросы про график и запись не ждут до утра. Жалобы агент не трогает и сразу передаёт вам.' },
+          { id: 'shop', name: 'Магазины в соцсетях', line: 'Заказы приходят в личные сообщения. Агент собирает их в список и просит оставить телефон.' },
+          { id: 'food', name: 'Кафе и домашняя кухня', line: 'Меню, график и доставка в одном чате. Ответы вы пишете один раз, дальше они повторяются сами.' },
+          { id: 'courses', name: 'Курсы и студии', line: 'Родители спрашивают про занятия и расписание. Заявка на пробный урок не теряется.' },
+        ],
+        pains: [
+          {
+            pain: 'Клиент написал вечером, вы ответили на следующий день, он уже ушёл к другим.',
+            fix: 'Агент готовит ответ сразу, как приходит сообщение. Вам остаётся прочитать и нажать кнопку.',
+          },
+          {
+            pain: 'Одни и те же вопросы про цену, график и адрес вы набираете по десять раз.',
+            fix: 'Вы один раз записываете свои ответы, и агент берёт их слово в слово. Цену и время он сам не придумывает.',
+          },
+          {
+            pain: 'Заявки тонут в переписках, а замолчавших клиентов никто не вспоминает.',
+            fix: 'Запись и заказ сразу приходят вам отдельной строкой. Тому, кто замолчал, агент один раз готовит напоминание.',
+          },
+        ],
+        does: [
+          'Принимает личные сообщения из Instagram и WhatsApp и не обрабатывает одно и то же сообщение дважды.',
+          'Определяет тему простыми правилами: цена, запись, график, адрес, заказ, жалоба, просьба не писать. Решает код, а не догадка модели.',
+          'Готовит ответ из ваших готовых формулировок. Если готового ответа нет, пишет, что менеджер ответит позже, и ничего не выдумывает.',
+          'Запись и заказ оформляет как заявку, сообщает вам сразу и просит оставить телефон, если его ещё нет.',
+          'Жалобу не отвечает сам: сразу показывает вам, чтобы вы ответили лично.',
+          'Тем, кто написал «стоп», больше не пишет. Раз в неделю присылает отчёт с темами, на которые нужен готовый ответ.',
+        ],
+        demo: {
+          title: 'Клиентка пишет в директ, агент готовит ответ и фиксирует заявку',
+          lead: 'Так выглядит одна минута из жизни агента. Это пример на вымышленной студии и вымышленной клиентке, он проигрывается сам.',
+          example: 'Пример на вымышленной студии',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Instagram · личное сообщение',
+              text: 'Мадина пишет студии «Лотос»: «Здравствуйте! Хочу записаться на маникюр на завтра. Вы работаете в субботу?»',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Новая заявка: Мадина, тема «запись». Телефона в сообщении нет, поэтому в ответ я добавил просьбу его оставить. Пока вы не одобрите текст, ей ничего не уйдёт.',
+            },
+            {
+              kind: 'draft',
+              label: 'Ответ клиентке',
+              text: 'Здравствуйте, Мадина! Это «Лотос». Записью занимается менеджер, он подтвердит время.\nОставьте, пожалуйста, номер телефона.',
+              approve: 'Одобрить ответ',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Ответ одобрен и отправлен в тот же чат. Если Мадина не напишет в течение суток, я подготовлю одно напоминание и покажу его вам.',
+            },
+          ],
+        },
+        day: [
+          { time: 'В течение дня', text: 'Сообщения из директа приходят агенту. Он определяет тему и готовит ответ.' },
+          { time: 'Сразу', text: 'Заявки на запись и заказ приходят вам отдельной строкой, жалобы показываются без черновика.' },
+          { time: 'Когда вам удобно', text: 'Вы читаете ответы, правите и одобряете. Одобренное уходит в тот же чат.' },
+          { time: 'Утром', text: 'Агент готовит по одному напоминанию тем заявкам, которые замолчали после ответа.' },
+          { time: 'Раз в неделю', text: 'Приходит отчёт: сколько сообщений и заявок, сколько ответов отправлено и каких готовых ответов не хватает.' },
+        ],
+        integrations: ['Instagram Direct (бизнес-аккаунт)', 'WhatsApp Business', 'Ручной ввод сообщений', 'Telegram (одобрение владельцем)'],
+        alone: 'Принимает сообщения, определяет тему по правилам, готовит ответы из ваших формулировок, фиксирует заявки, напоминает и присылает отчёт.',
+        waits: 'Клиенту ничего не уходит без вашего одобрения. Агент сам не называет цену, не обещает время записи и наличие и не отвечает на жалобы.',
+        needs: [
+          'Бизнес-аккаунт Instagram или номер WhatsApp Business, к которому есть доступ.',
+          'Ваши готовые ответы на частые вопросы: график, адрес, как записаться, цены.',
+          'Строка, которая просит клиента оставить телефон.',
+          'Согласие клиентов на сообщения и соблюдение правил площадок.',
+        ],
+        faq: [
+          { q: 'Агент сам отвечает клиентам?', a: 'Нет. Он готовит ответ и показывает вам. Сообщение уходит только после вашего одобрения.' },
+          { q: 'Откуда в ответе цена и время?', a: 'Только из ваших готовых ответов. Если ответа нет, агент пишет, что менеджер ответит позже.' },
+          { q: 'Что с жалобами и недовольными клиентами?', a: 'Агент не отвечает на них сам. Вы сразу получаете сигнал и отвечаете лично.' },
+          { q: 'Хранятся ли тексты переписки?', a: 'Нет. Агент помнит только тему, время и контакт ветки, чтобы не дублировать ответы и не писать тем, кто попросил остановиться.' },
+        ],
+      },
+      en: {
+        name: 'Instagram and WhatsApp enquiry manager',
+        headline: 'Every direct message gets a reply, and every enquiry reaches you',
+        promise:
+          'The agent reads clients\' private messages on Instagram and WhatsApp, understands what they ask and drafts a reply from your own ready answers. You approve the reply, and only then does it reach the client. Bookings and orders show up for you at once as enquiries.',
+        result: 'clients get a reply in the same chat, enquiries do not get lost among conversations, and the weekly report shows which questions come up most and which ones you have no ready answer for yet',
+        metaTitle: 'AI enquiry manager for Instagram and WhatsApp: client replies and leads from DMs | Fir Tech',
+        metaDescription:
+          'The agent answers clients on Instagram and WhatsApp with your ready answers after your approval, collects booking and order enquiries and nudges those who went quiet. For businesses in Central Asia.',
+        niches: [
+          { id: 'beauty', name: 'Beauty salons and barbershops', line: 'Clients message about price and booking. Every question gets a reply and a booking becomes an enquiry.' },
+          { id: 'clinic', name: 'Clinics and practices', line: 'Questions about hours and booking do not wait until morning. The agent leaves complaints alone and passes them to you.' },
+          { id: 'shop', name: 'Shops on social media', line: 'Orders arrive in private messages. The agent gathers them into a list and asks for a phone number.' },
+          { id: 'food', name: 'Cafes and home kitchens', line: 'Menu, hours and delivery in one chat. You write the answers once and they repeat by themselves.' },
+          { id: 'courses', name: 'Courses and studios', line: 'Parents ask about classes and the schedule. A trial class request does not get lost.' },
+        ],
+        pains: [
+          {
+            pain: 'A client wrote in the evening, you replied the next day, and they had already gone elsewhere.',
+            fix: 'The agent drafts a reply as soon as the message arrives. You only read it and press a button.',
+          },
+          {
+            pain: 'You type the same questions about price, hours and address ten times over.',
+            fix: 'You write your answers once and the agent uses them word for word. It never invents a price or a time.',
+          },
+          {
+            pain: 'Enquiries drown in conversations and nobody remembers the clients who went quiet.',
+            fix: 'Bookings and orders reach you as a separate line. For one who went quiet, the agent drafts a single reminder.',
+          },
+        ],
+        does: [
+          'Takes private messages from Instagram and WhatsApp and never handles the same message twice.',
+          'Finds the topic by plain rules: price, booking, hours, address, order, complaint, a request to stop. Code decides, not a model\'s guess.',
+          'Drafts a reply from your own ready wording. When there is no ready answer, it says a manager will reply later and invents nothing.',
+          'Turns a booking or an order into an enquiry, tells you at once and asks for a phone number if there is none yet.',
+          'Does not answer a complaint itself: it shows it to you right away so you reply in person.',
+          'Never writes to those who said "stop". Once a week sends a report with the topics that need a ready answer.',
+        ],
+        demo: {
+          title: 'A client writes in direct messages, the agent drafts a reply and records the enquiry',
+          lead: 'This is one minute of the agent\'s work. The example uses an invented studio and an invented client and plays by itself.',
+          example: 'Example with an invented studio',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Instagram · private message',
+              text: 'Madina writes to the studio Lotus: "Hello! I would like to book a manicure for tomorrow. Are you open on Saturday?"',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'New enquiry: Madina, topic "booking". There is no phone number in the message, so I added a request to leave one. Nothing goes to her until you approve the text.',
+            },
+            {
+              kind: 'draft',
+              label: 'Reply to the client',
+              text: 'Hello, Madina! This is Lotus. A manager handles bookings and will confirm the time.\nPlease leave your phone number.',
+              approve: 'Approve the reply',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The reply is approved and sent to the same chat. If Madina does not write within a day, I will draft one reminder and show it to you.',
+            },
+          ],
+        },
+        day: [
+          { time: 'During the day', text: 'Direct messages reach the agent. It finds the topic and drafts a reply.' },
+          { time: 'At once', text: 'Booking and order enquiries reach you as a separate line, complaints are shown without a draft.' },
+          { time: 'When it suits you', text: 'You read the replies, edit and approve. What you approve goes to the same chat.' },
+          { time: 'In the morning', text: 'The agent drafts one reminder each for enquiries that went quiet after a reply.' },
+          { time: 'Once a week', text: 'A report arrives: how many messages and enquiries, how many replies were sent and which ready answers are missing.' },
+        ],
+        integrations: ['Instagram Direct (business account)', 'WhatsApp Business', 'Manual message entry', 'Telegram (owner approval)'],
+        alone: 'Takes messages, finds the topic by rules, drafts replies from your wording, records enquiries, nudges and sends the report.',
+        waits: 'Nothing goes to a client without your approval. The agent does not name a price itself, promise a booking time or availability, or answer complaints.',
+        needs: [
+          'An Instagram business account or a WhatsApp Business number that you can give access to.',
+          'Your ready answers to frequent questions: hours, address, how to book, prices.',
+          'A line that asks the client to leave a phone number.',
+          'Client consent to messages and respect for the platforms\' rules.',
+        ],
+        faq: [
+          { q: 'Does the agent answer clients by itself?', a: 'No. It drafts the reply and shows it to you. The message goes out only after your approval.' },
+          { q: 'Where do the price and the time in a reply come from?', a: 'Only from your ready answers. When there is none, the agent says a manager will reply later.' },
+          { q: 'What about complaints and unhappy clients?', a: 'The agent does not answer them itself. You get a signal at once and reply in person.' },
+          { q: 'Are the conversation texts stored?', a: 'No. The agent remembers only the topic, the time and the contact of the thread, so it does not duplicate replies or write to those who asked to stop.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)

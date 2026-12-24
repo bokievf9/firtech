@@ -79,6 +79,7 @@ export const PUBLIC_PAGES = [
   '/ai-team/agent/reactivation',
   '/ai-team/agent/tutor',
   '/ai-team/agent/realty',
+  '/ai-team/agent/dm-manager',
   '/terms',
   '/privacy',
   '/pay/FT-2026-001?k=demo',
