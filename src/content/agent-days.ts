@@ -1261,6 +1261,192 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'sales-analyst',
+    launch: '2026-12-25',
+    dept: 'sales',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Аналитик продаж',
+        headline: 'Каждую неделю вы видите, где продажи растут, а где буксуют',
+        promise:
+          'Агент читает вашу таблицу продаж или выгрузку из CRM и раз в неделю присылает короткий отчёт: выручка, средний чек, лучшие товары, менеджеры и каналы. Если выручка заметно упала, он говорит об этом сразу. Все цифры считает код, а не модель.',
+        result: 'вы начинаете неделю с понятной картины продаж, замечаете падение раньше, чем увидите его в кассе, и знаете, какие сделки застряли',
+        metaTitle: 'ИИ-аналитик продаж: недельный отчёт и сигнал о падении выручки | Fir Tech',
+        metaDescription:
+          'Агент читает таблицу продаж или CRM, считает выручку, средний чек, товары, менеджеров и каналы, присылает недельный отчёт и предупреждает о падении. Для бизнеса Центральной Азии.',
+        niches: [
+          { id: 'shop', name: 'Магазины и опт', line: 'Видно, какие товары дают выручку, а какие лежат. Отчёт приходит в понедельник, а не раз в квартал.' },
+          { id: 'services', name: 'Салоны, клиники, студии', line: 'Сравнение недели с прошлой по услугам и мастерам. Агент не обсуждает клиентов, он видит только суммы.' },
+          { id: 'b2b', name: 'Компании с отделом продаж', line: 'Менеджеры, каналы и зависшие сделки в одном отчёте, без ручной сводки в таблице.' },
+          { id: 'auto', name: 'Автосервисы и дилеры', line: 'Какие виды работ приносят деньги и откуда приходят клиенты. Решения по цифрам, а не по ощущению.' },
+          { id: 'courses', name: 'Курсы и школы', line: 'Сколько заявок дошло до оплаты и какой канал приводит тех, кто платит.' },
+        ],
+        pains: [
+          {
+            pain: 'Цифры по продажам вы собираете вручную раз в месяц, и к тому времени уже поздно что-то менять.',
+            fix: 'Агент считает неделю сам и присылает отчёт в одно и то же время. Вы читаете его за пару минут.',
+          },
+          {
+            pain: 'Выручка просела, а вы заметили это только в конце месяца.',
+            fix: 'Каждый день агент сравнивает последнюю неделю с предыдущей. Если падение больше вашего порога, вы получаете одно сообщение.',
+          },
+          {
+            pain: 'Непонятно, что именно приносит деньги: товар, менеджер или канал, а часть сделок висит месяцами.',
+            fix: 'В отчёте рядом стоят товары, менеджеры и каналы, а сделки в работе дольше вашего срока выделены отдельной строкой.',
+          },
+        ],
+        does: [
+          'Читает таблицу продаж или выгрузку CRM и не считает одну и ту же сделку дважды. Если статус сделки изменился, запись обновляется.',
+          'Считает выручку, число выигранных и проигранных сделок, средний чек и долю выигранных. Считает код, модель цифр не называет.',
+          'Сравнивает неделю с предыдущей и показывает лучшие товары, менеджеров и каналы.',
+          'Замечает зависимость от одного товара или канала и сделки, которые слишком долго остаются в работе.',
+          'При заметном падении выручки присылает один сигнал в неделю. Причину не угадывает, а предлагает посмотреть отчёт.',
+          'Итоги для команды готовит без рейтинга людей и отправляет только после вашего одобрения.',
+        ],
+        demo: {
+          title: 'Агент замечает просадку и готовит итоги для команды',
+          lead: 'Так выглядит один понедельник. Это пример на вымышленном магазине, он проигрывается сам.',
+          example: 'Пример на вымышленном магазине',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Таблица продаж · обновлена',
+              text: 'В таблице магазина «Тандыр» за неделю добавлены новые сделки. Агент прочитал только даты, суммы, товары, менеджеров и каналы.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Выручка за неделю ниже прошлой. Больше всего просели сладости, а почти вся выручка пришла из одного канала. Причину я не знаю, смотрите отчёт. Итоги для команды готовы, без вашего одобрения они не уйдут.',
+            },
+            {
+              kind: 'draft',
+              label: 'Итоги недели для команды',
+              text: 'Итоги недели, «Тандыр»\nВыручка за неделю посчитана, выигранных сделок меньше, чем неделей раньше.\nЛучше всего шёл товар: специи.',
+              approve: 'Одобрить итоги',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Итоги одобрены и отправлены в чат команды. В следующий понедельник я сравню новую неделю с этой.',
+            },
+          ],
+        },
+        day: [
+          { time: 'В течение недели', text: 'Новые сделки попадают в таблицу или CRM, агент читает их и обновляет изменившиеся.' },
+          { time: 'Каждое утро', text: 'Агент сравнивает последнюю неделю с предыдущей. Если падение больше порога, вы получаете сигнал, не чаще раза в неделю.' },
+          { time: 'В понедельник', text: 'Приходит отчёт: выручка, средний чек, товары, менеджеры, каналы и зависшие сделки.' },
+          { time: 'Когда вам удобно', text: 'Вы читаете итоги для команды, правите и одобряете. Одобренное уходит в чат продаж.' },
+        ],
+        integrations: ['Google Sheets', 'Bitrix24', 'amoCRM', 'Вставка таблицы вручную', 'Telegram (отчёт и одобрение владельцем)'],
+        alone: 'Читает сделки, считает показатели, сравнивает недели, замечает просадки и присылает отчёт вам.',
+        waits: 'Команде ничего не уходит без вашего одобрения. Агент не угадывает причины, не прогнозирует и не обещает рост, он показывает, что уже произошло.',
+        needs: [
+          'Таблица продаж или доступ к CRM только на чтение: номер сделки, дата, сумма, товар, менеджер, канал, статус.',
+          'Ваше правило, какой статус считается выигранной, проигранной и открытой сделкой.',
+          'Порог падения выручки, о котором нужно предупреждать, и срок, после которого сделка считается зависшей.',
+          'Чат команды продаж, если нужны итоги для команды.',
+        ],
+        faq: [
+          { q: 'Агент видит моих клиентов?', a: 'Нет. Ему нужны только суммы, даты, товары, менеджеры и каналы. Имена и контакты клиентов он не хранит.' },
+          { q: 'Откуда в отчёте цифры?', a: 'Из вашей таблицы или CRM, считает их код. Модель только добавляет короткую фразу без цифр, а без неё отчёт работает так же.' },
+          { q: 'Агент сам пишет менеджерам?', a: 'Нет. Отчёт получаете вы. Итоги для команды уходят только после вашего одобрения и без рейтинга людей.' },
+          { q: 'Он подскажет, почему упали продажи?', a: 'Нет. Агент показывает, что изменилось и где, а выводы остаются за вами.' },
+        ],
+      },
+      en: {
+        name: 'Sales analyst',
+        headline: 'Every week you see where sales grow and where they stall',
+        promise:
+          'The agent reads your sales sheet or a CRM export and sends a short report once a week: revenue, average check, best products, managers and channels. If revenue drops noticeably, it tells you at once. Every figure is counted by code, not by a model.',
+        result: 'you start the week with a clear picture of sales, notice a drop before it shows in the till, and know which deals have stalled',
+        metaTitle: 'AI sales analyst: weekly report and an alert when revenue drops | Fir Tech',
+        metaDescription:
+          'The agent reads your sales sheet or CRM, counts revenue, average check, products, managers and channels, sends a weekly report and warns about a drop. For businesses in Central Asia.',
+        niches: [
+          { id: 'shop', name: 'Shops and wholesale', line: 'You see which products bring revenue and which sit on the shelf. The report arrives on Monday, not once a quarter.' },
+          { id: 'services', name: 'Salons, clinics, studios', line: 'This week against last week by service and by master. The agent does not discuss clients, it sees only amounts.' },
+          { id: 'b2b', name: 'Companies with a sales team', line: 'Managers, channels and stalled deals in one report, without a manual summary in a sheet.' },
+          { id: 'auto', name: 'Car services and dealers', line: 'Which kinds of work bring money and where clients come from. Decisions by figures, not by feeling.' },
+          { id: 'courses', name: 'Courses and schools', line: 'How many enquiries reached payment and which channel brings the ones who pay.' },
+        ],
+        pains: [
+          {
+            pain: 'You collect sales figures by hand once a month, and by then it is too late to change anything.',
+            fix: 'The agent counts the week itself and sends the report at the same time. You read it in a couple of minutes.',
+          },
+          {
+            pain: 'Revenue dipped and you noticed only at the end of the month.',
+            fix: 'Every day the agent compares the last week with the one before. If the drop is bigger than your threshold, you get one message.',
+          },
+          {
+            pain: 'It is unclear what brings the money: a product, a manager or a channel, and some deals hang for months.',
+            fix: 'The report puts products, managers and channels side by side, and deals open longer than your limit get a line of their own.',
+          },
+        ],
+        does: [
+          'Reads a sales sheet or a CRM export and never counts the same deal twice. When a deal changes status, the record is updated.',
+          'Counts revenue, won and lost deals, average check and the share of won deals. Code counts, the model never names a figure.',
+          'Compares the week with the previous one and shows the best products, managers and channels.',
+          'Notices dependence on one product or channel and deals that stay open too long.',
+          'On a noticeable drop in revenue it sends one alert a week. It does not guess the cause and points you to the report.',
+          'Prepares a digest for the team without ranking people and sends it only after your approval.',
+        ],
+        demo: {
+          title: 'The agent notices a dip and prepares a digest for the team',
+          lead: 'This is one Monday. The example uses an invented shop and plays by itself.',
+          example: 'Example with an invented shop',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Sales sheet · updated',
+              text: 'New deals were added to the sheet of the shop Tandyr for the week. The agent read only dates, amounts, products, managers and channels.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'Revenue for the week is below last week. Sweets dipped the most, and almost all revenue came from one channel. I do not know the cause, see the report. A digest for the team is ready, it will not go out without your approval.',
+            },
+            {
+              kind: 'draft',
+              label: 'Weekly digest for the team',
+              text: 'Weekly digest, Tandyr\nRevenue for the week is counted, there are fewer won deals than the week before.\nBest seller: spices.',
+              approve: 'Approve the digest',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The digest is approved and sent to the team chat. Next Monday I will compare the new week with this one.',
+            },
+          ],
+        },
+        day: [
+          { time: 'During the week', text: 'New deals land in the sheet or the CRM, the agent reads them and updates the ones that changed.' },
+          { time: 'Every morning', text: 'The agent compares the last week with the previous one. If the drop is over the threshold, you get an alert, at most once a week.' },
+          { time: 'On Monday', text: 'The report arrives: revenue, average check, products, managers, channels and stalled deals.' },
+          { time: 'When it suits you', text: 'You read the digest for the team, edit and approve. What you approve goes to the sales chat.' },
+        ],
+        integrations: ['Google Sheets', 'Bitrix24', 'amoCRM', 'Manual table paste', 'Telegram (report and owner approval)'],
+        alone: 'Reads deals, counts the figures, compares weeks, notices dips and sends the report to you.',
+        waits: 'Nothing goes to the team without your approval. The agent does not guess causes, forecast or promise growth, it shows what has already happened.',
+        needs: [
+          'A sales sheet or read-only access to a CRM: deal number, date, amount, product, manager, channel, status.',
+          'Your rule for which status counts as a won, lost and open deal.',
+          'The revenue drop threshold you want to be warned about and the number of days after which a deal counts as stalled.',
+          'A sales team chat, if you want a digest for the team.',
+        ],
+        faq: [
+          { q: 'Does the agent see my clients?', a: 'No. It needs only amounts, dates, products, managers and channels. It does not store client names or contacts.' },
+          { q: 'Where do the figures in the report come from?', a: 'From your sheet or CRM, and code counts them. The model only adds a short line without figures, and the report works the same without it.' },
+          { q: 'Does the agent write to managers itself?', a: 'No. You receive the report. The digest for the team goes out only after your approval and without ranking people.' },
+          { q: 'Will it tell me why sales fell?', a: 'No. The agent shows what changed and where, and the conclusions stay with you.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)

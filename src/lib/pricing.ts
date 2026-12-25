@@ -154,6 +154,7 @@ export const defaultPricing: Pricing = {
     tutor: { setup: 240, monthly: 45, byokMonthly: 32 },
     realty: { setup: 320, monthly: 59, byokMonthly: 42 },
     'dm-manager': { setup: 300, monthly: 55, byokMonthly: 39 },
+    'sales-analyst': { setup: 280, monthly: 49, byokMonthly: 35 },
   },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,
