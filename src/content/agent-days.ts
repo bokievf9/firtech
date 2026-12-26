@@ -1447,6 +1447,196 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'client-search',
+    launch: '2026-12-26',
+    dept: 'sales',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Поиск клиентов',
+        headline: 'Каждое утро вы получаете список компаний, которым можно предложить свою услугу',
+        promise:
+          'Вы говорите, кого ищете: сфера, город, слова-признаки. Агент собирает публичные карточки компаний из справочников, отсеивает лишнее по вашим правилам и присылает короткий список лучших. К каждой компании готово первое сообщение. Оно уходит только после вашей кнопки.',
+        result: 'у вас каждый день есть свежий список подходящих компаний и готовые первые сообщения, а рутину поиска и переписывания вы больше не делаете сами',
+        metaTitle: 'ИИ-агент поиска клиентов: список подходящих компаний и первое сообщение | Fir Tech',
+        metaDescription:
+          'Агент ищет компании по вашей сфере и городу в публичных справочниках, оценивает их по вашим правилам, присылает список и готовит первое сообщение. Отправка только после одобрения.',
+        niches: [
+          { id: 'agency', name: 'Студии и агентства', line: 'Сайты, реклама, дизайн. Агент находит компании вашей целевой сферы, у которых нет сайта или страницы в сети.' },
+          { id: 'supply', name: 'Оптовики и поставщики', line: 'Магазины и кафе в нужном городе, которые могут стать вашими покупателями. Список обновляется каждый день.' },
+          { id: 'b2b', name: 'Услуги для бизнеса', line: 'Бухгалтерия, юристы, охрана, обучение. Вы задаёте сферу, агент находит компании и не трогает ваших конкурентов.' },
+          { id: 'equipment', name: 'Оборудование и материалы', line: 'Салоны, клиники, мастерские. Ключевые слова из карточки помогают выбрать тех, кому ваш товар нужен.' },
+          { id: 'solo', name: 'Частные специалисты', line: 'Вы один и не успеваете искать. Агент берёт поиск на себя, а решение о каждом письме остаётся за вами.' },
+        ],
+        pains: [
+          {
+            pain: 'Искать новых клиентов вручную долго: открываете справочники, копируете контакты и забываете, кому уже писали.',
+            fix: 'Агент собирает карточки сам и не хранит одну компанию дважды, даже если она есть в двух справочниках.',
+          },
+          {
+            pain: 'В списке много случайных компаний: чужая сфера, сети, ваши конкуренты.',
+            fix: 'Каждую компанию оценивают ваши правила: сфера, город, ключевые слова и слова-исключения. Вам приходят только те, что выше вашего порога.',
+          },
+          {
+            pain: 'Писать незнакомым неловко и долго, а шаблонное сообщение выглядит как спам.',
+            fix: 'Первое сообщение готово: ваше предложение дословно, одна вежливая фраза о причине письма и просьба сказать, если неинтересно. Вы читаете и одобряете.',
+          },
+        ],
+        does: [
+          'Берёт публичные карточки компаний из справочников или из списка, который вы вставляете сами: название, сфера, город, публичный контакт.',
+          'Не хранит одну компанию дважды: тот же контакт из другого справочника считается повтором.',
+          'Оценивает подходящие компании по вашим правилам: сфера, город, ключевые слова. Оценку считает код, а не модель.',
+          'Исключает компании по вашим словам, например сети и конкурентов.',
+          'Раз в день присылает список лучших в пределах вашего суточного лимита.',
+          'Готовит первое сообщение с вашим предложением дословно и строкой «если неинтересно, напишите». Отправляет только после одобрения.',
+          'Если компания просит не писать, закрывает её навсегда. Дожимов и повторных писем нет.',
+        ],
+        demo: {
+          title: 'Агент находит компанию и готовит первое сообщение',
+          lead: 'Так выглядит один день. Это пример на вымышленной студии сайтов, он проигрывается сам.',
+          example: 'Пример на вымышленной студии',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Справочник · карточка компании',
+              text: 'Салон красоты «Роза», Душанбе. В карточке есть публичный аккаунт в Telegram, но нет сайта. Агент прочитал только то, что салон показывает сам.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'На сегодня одна подходящая компания: салон «Роза». Подходит по сфере и городу, есть публичный контакт, сайта нет. Первое сообщение готово, без вашей кнопки оно не уйдёт.',
+            },
+            {
+              kind: 'draft',
+              label: 'Первое сообщение · салон «Роза»',
+              text: 'Здравствуйте! Это Студия Лотос. Пишем компаниям вашей сферы в Душанбе. Делаем сайты и запись через Telegram для салонов. Если неинтересно, просто напишите, и мы больше не побеспокоим.',
+              approve: 'Одобрить сообщение',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Сообщение одобрено и отправлено. Если салон попросит не писать, я закрою карточку навсегда.',
+            },
+          ],
+        },
+        day: [
+          { time: 'В течение дня', text: 'Новые карточки попадают из справочников или из вашего списка. Агент оценивает их и убирает повторы.' },
+          { time: 'Каждое утро', text: 'Вам приходит список лучших компаний, не больше вашего суточного лимита. К каждой готово первое сообщение.' },
+          { time: 'Когда вам удобно', text: 'Вы читаете сообщения, правите и одобряете. Одобренное уходит в нужный канал.' },
+          { time: 'В понедельник', text: 'Короткий итог недели: сколько найдено, сколько отправлено, сколько ответило и сколько попросило не писать.' },
+        ],
+        integrations: ['2ГИС', 'Google Карты', 'Instagram (публичные профили)', 'Вставка списка вручную', 'Telegram (список и одобрение владельцем)'],
+        alone: 'Собирает карточки, убирает повторы, оценивает по вашим правилам и присылает список с готовыми сообщениями.',
+        waits: 'Ни одно сообщение не уходит без вашей кнопки. Агент не пишет второй раз, не дожимает и не обещает результат, а компании, которые просили не писать, больше не получают ничего.',
+        needs: [
+          'Кого вы ищете: сфера, город, слова-признаки и слова-исключения.',
+          'Одно-два предложения о том, что вы предлагаете. Агент вставит их в сообщение дословно.',
+          'Доступ к справочнику или список компаний, который вы вставляете сами. Только публичные данные.',
+          'Канал отправки: ваш аккаунт или номер, либо вы отправляете одобренный текст сами.',
+          'Суточный лимит сообщений, который вам комфортен.',
+        ],
+        faq: [
+          { q: 'Откуда агент берёт компании?', a: 'Из публичных карточек справочников, если у вас есть разрешённый доступ, или из списка, который вы вставляете сами. Закрытые данные он не берёт.' },
+          { q: 'Агент пишет незнакомым сам?', a: 'Нет. Каждое первое сообщение вы читаете и одобряете. Без вашей кнопки ничего не уходит, и автоматический режим не включается.' },
+          { q: 'А если компания не хочет получать сообщения?', a: 'Достаточно сказать об этом. Агент закрывает компанию по контакту навсегда, даже если сообщение уже было подготовлено.' },
+          { q: 'Он обещает клиентам результат?', a: 'Нет. В сообщении ваше предложение дословно и вежливая вводная фраза без обещаний, скидок и сравнений.' },
+        ],
+      },
+      en: {
+        name: 'Client search',
+        headline: 'Every morning you get a list of companies you can offer your service to',
+        promise:
+          'You say who you are looking for: field, city, signal words. The agent collects public company listings from directories, drops what does not fit by your rules and sends a short list of the best. A first message is ready for each company. It goes out only after your button.',
+        result: 'you have a fresh list of suitable companies and ready first messages every day, and you no longer do the routine of searching and rewriting yourself',
+        metaTitle: 'AI client search agent: a list of suitable companies and a first message | Fir Tech',
+        metaDescription:
+          'The agent looks for companies in your field and city in public directories, rates them by your rules, sends a list and prepares a first message. Sending only after your approval.',
+        niches: [
+          { id: 'agency', name: 'Studios and agencies', line: 'Websites, advertising, design. The agent finds companies in your target field that have no website or online page.' },
+          { id: 'supply', name: 'Wholesalers and suppliers', line: 'Shops and cafes in the right city that could become your buyers. The list is refreshed every day.' },
+          { id: 'b2b', name: 'Services for business', line: 'Accounting, law, security, training. You set the field, the agent finds companies and leaves your competitors alone.' },
+          { id: 'equipment', name: 'Equipment and materials', line: 'Salons, clinics, workshops. Keywords from the listing help pick those who need your goods.' },
+          { id: 'solo', name: 'Independent specialists', line: 'You are alone and have no time to search. The agent takes the search over, and the decision on every message stays with you.' },
+        ],
+        pains: [
+          {
+            pain: 'Looking for new clients by hand takes long: you open directories, copy contacts and forget whom you already wrote to.',
+            fix: 'The agent collects listings itself and never keeps one company twice, even if it appears in two directories.',
+          },
+          {
+            pain: 'The list is full of random companies: another field, chains, your competitors.',
+            fix: 'Every company is rated by your rules: field, city, keywords and exclusion words. You get only those above your threshold.',
+          },
+          {
+            pain: 'Writing to strangers is awkward and slow, and a template message looks like spam.',
+            fix: 'The first message is ready: your offer word for word, one polite line on why you write and a request to tell you if it is not relevant. You read and approve.',
+          },
+        ],
+        does: [
+          'Takes public company listings from directories or from a list you paste yourself: name, field, city, public contact.',
+          'Never keeps a company twice: the same contact from another directory counts as a repeat.',
+          'Rates suitable companies by your rules: field, city, keywords. Code counts the rating, not a model.',
+          'Excludes companies by your words, for example chains and competitors.',
+          'Sends the best list once a day within your daily limit.',
+          'Prepares a first message with your offer word for word and a line «if it is not relevant, tell us». Sends only after approval.',
+          'If a company asks not to be written to, closes it for good. There are no follow-ups and no repeat messages.',
+        ],
+        demo: {
+          title: 'The agent finds a company and prepares a first message',
+          lead: 'This is one day. The example uses an invented website studio and plays by itself.',
+          example: 'Example with an invented studio',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Directory · company listing',
+              text: 'Beauty salon Roza, Dushanbe. The listing shows a public Telegram account but no website. The agent read only what the salon shows itself.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'One suitable company for today: salon Roza. It fits the field and the city, has a public contact and no website. The first message is ready, it will not go out without your button.',
+            },
+            {
+              kind: 'draft',
+              label: 'First message · salon Roza',
+              text: 'Hello! This is Lotus Studio. We are writing to companies in your field in Dushanbe. We build websites and Telegram booking for salons. If it is not relevant, just tell us and we will not write again.',
+              approve: 'Approve the message',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The message is approved and sent. If the salon asks not to be written to, I will close the card for good.',
+            },
+          ],
+        },
+        day: [
+          { time: 'During the day', text: 'New listings arrive from directories or from your list. The agent rates them and removes repeats.' },
+          { time: 'Every morning', text: 'You get a list of the best companies, no more than your daily limit. A first message is ready for each.' },
+          { time: 'When it suits you', text: 'You read the messages, edit and approve. What you approve goes to the right channel.' },
+          { time: 'On Monday', text: 'A short weekly summary: how many were found, how many sent, how many replied and how many asked not to be written to.' },
+        ],
+        integrations: ['2GIS', 'Google Maps', 'Instagram (public profiles)', 'Manual list paste', 'Telegram (list and owner approval)'],
+        alone: 'Collects listings, removes repeats, rates them by your rules and sends a list with ready messages.',
+        waits: 'No message goes out without your button. The agent never writes twice, never chases and never promises a result, and companies that asked not to be written to receive nothing more.',
+        needs: [
+          'Whom you are looking for: field, city, signal words and exclusion words.',
+          'One or two sentences on what you offer. The agent inserts them into the message word for word.',
+          'Access to a directory, or a list of companies you paste yourself. Public data only.',
+          'A sending channel: your account or number, or you send the approved text yourself.',
+          'A daily message limit you are comfortable with.',
+        ],
+        faq: [
+          { q: 'Where does the agent get companies?', a: 'From public directory listings, if you have permitted access, or from a list you paste yourself. It does not take closed data.' },
+          { q: 'Does the agent write to strangers by itself?', a: 'No. You read and approve every first message. Nothing goes out without your button, and the automatic mode is never switched on.' },
+          { q: 'What if a company does not want messages?', a: 'It is enough to say so. The agent closes the company by contact for good, even if a message was already prepared.' },
+          { q: 'Does it promise results to the companies?', a: 'No. The message holds your offer word for word and a polite opening line without promises, discounts or comparisons.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)

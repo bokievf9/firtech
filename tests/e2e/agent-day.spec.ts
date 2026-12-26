@@ -313,7 +313,7 @@ test('dm-manager is in the sitemap', async ({ request }) => {
   expect(sitemap).toContain('/en/ai-team/agent/dm-manager')
 })
 
-// Day 7, 2026-12-25: /ai-team/agent/sales-analyst. The home page shows only the newest day agent.
+// Day 7, 2026-12-25: /ai-team/agent/sales-analyst.
 test('sales-analyst page: renders, shows the price, the demo plays to the approval and finishes', async ({ page }) => {
   const errors = watchErrors(page)
   await open(page, '/ru/ai-team/agent/sales-analyst')
@@ -349,23 +349,74 @@ test('sales-analyst page in English', async ({ page }) => {
   await expect(page.locator('[data-new-badge]').first()).toHaveText('New')
 })
 
-test('the catalogue and the home page list sales-analyst as new', async ({ page }) => {
+test('the catalogue lists sales-analyst as new', async ({ page }) => {
   await open(page, '/ru/ai-team#agents')
   await expect(page.locator('[data-agents-team="popular"]')).toHaveAttribute('aria-selected', 'true')
   await page.locator('[data-agents-team="all"]').click()
   const card = page.locator('[data-day-agent-card="sales-analyst"]')
   await expect(card).toBeVisible()
   await expect(card.locator('[data-new-badge]')).toHaveText('Новый')
-  await open(page, '/ru')
-  const home = page.locator('[data-home-agent-card="sales-analyst"]')
-  await expect(home).toContainText('Аналитик продаж')
-  await expect(home.locator('[data-new-badge]')).toHaveText('Новый')
-  await home.getByRole('link').click()
-  await expect(page).toHaveURL(/\/ru\/ai-team\/agent\/sales-analyst$/)
 })
 
 test('sales-analyst is in the sitemap', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
   expect(sitemap).toContain('/ru/ai-team/agent/sales-analyst')
   expect(sitemap).toContain('/en/ai-team/agent/sales-analyst')
+})
+
+// Day 8, 2026-12-26: /ai-team/agent/client-search. The home page shows only the newest day agent.
+test('client-search page: renders, shows the price, the demo plays to the approval and finishes', async ({ page }) => {
+  const errors = watchErrors(page)
+  await open(page, '/ru/ai-team/agent/client-search')
+  await expect(page.locator('h1')).toContainText('Каждое утро вы получаете список компаний')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('Новый')
+  const price = page.locator('[data-day-price]')
+  await expect(price.locator('[data-sub-setup]')).toContainText('290')
+  await expect(price.locator('[data-sub-monthly]')).toContainText('52')
+  await price.getByText('Свой API-ключ').click()
+  await expect(price.locator('[data-sub-monthly]')).toContainText('37')
+
+  const demo = page.locator('[data-day-demo]')
+  await demo.scrollIntoViewIfNeeded()
+  await expect(demo.locator('[data-demo-step="review"]')).toContainText('Роза')
+  const approve = demo.locator('[data-demo-approve]')
+  await expect(approve).toBeVisible({ timeout: 15_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'waiting')
+  await expect(demo.locator('[data-demo-step="done"]')).toHaveCount(0)
+  await approve.click()
+  await expect(demo.locator('[data-demo-step="done"]')).toContainText('одобрено и отправлено', { timeout: 10_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'done')
+  await demo.locator('[data-demo-replay]').click()
+  await expect(demo.locator('[data-demo-step]')).toHaveCount(0)
+
+  await noHorizontalOverflow(page, 'client-search page')
+  expect(errors).toEqual([])
+})
+
+test('client-search page in English', async ({ page }) => {
+  await open(page, '/en/ai-team/agent/client-search')
+  await expect(page.locator('h1')).toContainText('Every morning you get a list of companies')
+  await expect(page.locator('[data-sub-setup]')).toContainText('290')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('New')
+})
+
+test('the catalogue and the home page list client-search as new', async ({ page }) => {
+  await open(page, '/ru/ai-team#agents')
+  await expect(page.locator('[data-agents-team="popular"]')).toHaveAttribute('aria-selected', 'true')
+  await page.locator('[data-agents-team="all"]').click()
+  const card = page.locator('[data-day-agent-card="client-search"]')
+  await expect(card).toBeVisible()
+  await expect(card.locator('[data-new-badge]')).toHaveText('Новый')
+  await open(page, '/ru')
+  const home = page.locator('[data-home-agent-card="client-search"]')
+  await expect(home).toContainText('Поиск клиентов')
+  await expect(home.locator('[data-new-badge]')).toHaveText('Новый')
+  await home.getByRole('link').click()
+  await expect(page).toHaveURL(/\/ru\/ai-team\/agent\/client-search$/)
+})
+
+test('client-search is in the sitemap', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toContain('/ru/ai-team/agent/client-search')
+  expect(sitemap).toContain('/en/ai-team/agent/client-search')
 })
