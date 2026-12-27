@@ -1637,6 +1637,196 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'blog-seo',
+    launch: '2026-12-27',
+    dept: 'marketing',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Автопилот блога и SEO',
+        headline: 'Каждую неделю в вашем блоге появляются статьи, которые отвечают на вопросы ваших клиентов',
+        promise:
+          'Вы даёте поисковые фразы, по которым хотите быть найдены, и несколько фактов о своём деле. Агент пишет черновик статьи только на этих фактах, проверяет её по правилам поиска и присылает вам. Статья выходит на сайт только после вашей кнопки.',
+        result: 'ваш блог живёт без вашего участия в рутине: темы разобраны, черновики готовы и проверены, а вам остаётся прочитать и одобрить',
+        metaTitle: 'ИИ-агент блога и SEO: статьи по вашим фразам с одобрением владельца | Fir Tech',
+        metaDescription:
+          'Агент пишет статьи для блога по вашим поисковым фразам и фактам, проверяет заголовок, описание и структуру, присылает на одобрение и публикует только после вашей кнопки.',
+        niches: [
+          { id: 'clinic', name: 'Клиники и салоны', line: 'Люди ищут, как подготовиться к визиту и чем отличаются услуги. Агент отвечает на это вашими словами и вашими фактами.' },
+          { id: 'auto', name: 'Автосервисы', line: 'Вопросы про замену масла, шины и техосмотр ищут круглый год. Статья отвечает один раз и работает долго.' },
+          { id: 'school', name: 'Курсы и школы', line: 'Родители и взрослые учащиеся сравнивают программы. Статьи помогают им разобраться до звонка вам.' },
+          { id: 'shop', name: 'Магазины', line: 'Как выбрать, как ухаживать, чем заменить. Такие статьи приводят людей, которые ещё не знают вашего названия.' },
+          { id: 'b2b', name: 'Услуги для бизнеса', line: 'Бухгалтерия, юристы, доставка. Понятная статья показывает, что вы разбираетесь, ещё до первого разговора.' },
+        ],
+        pains: [
+          {
+            pain: 'Блог заводят, пишут две статьи и бросают: нет времени, не знаете, о чём писать.',
+            fix: 'Вы вставляете список фраз один раз. Агент берёт их по очереди и каждую неделю готовит черновики сам, в пределах вашего лимита.',
+          },
+          {
+            pain: 'Статьи, написанные нейросетью без контроля, полны выдуманных цифр и обещаний.',
+            fix: 'Агент пользуется только вашими фактами. Код проверяет, что в тексте нет чужих цифр, ссылок, обещаний и ваших стоп-слов.',
+          },
+          {
+            pain: 'Нужно думать о заголовках, описаниях и структуре, чтобы поиск вас понял.',
+            fix: 'Код проверяет ключевую фразу в заголовке и первом абзаце, длину заголовка и описания, подзаголовки и объём. Что не прошло, помечено в карточке.',
+          },
+        ],
+        does: [
+          'Принимает список поисковых фраз с пометками, например «для кого» или «что упомянуть». Повторную фразу не хранит.',
+          'Раз в неделю берёт следующие фразы из очереди, не больше вашего лимита статей в неделю.',
+          'Пишет черновик только на фактах, которые вы разрешили, простыми словами, без цен и обещаний.',
+          'Строит заголовок и описание страницы сам, а не отдаёт их на волю модели.',
+          'Проверяет статью по правилам: ключевая фраза, длина, подзаголовки, чужие цифры, ссылки, стоп-слова.',
+          'Присылает статью на одобрение вместе с итогом проверки. Правки вы вносите в той же карточке.',
+          'После кнопки отправляет именно ваш текст на сайт. Раз в неделю присылает короткий итог.',
+        ],
+        demo: {
+          title: 'Агент готовит статью по фразе владельца',
+          lead: 'Так выглядит одна неделя. Это пример на вымышленном автосервисе, он проигрывается сам.',
+          example: 'Пример на вымышленном автосервисе',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Очередь тем · автосервис «Мотор»',
+              text: 'В списке владельца фраза «как понять, что пора менять масло». Пометка: пишем для обычных водителей, без сложных терминов.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Статья по фразе «как понять, что пора менять масло» готова. Проверка пройдена: фраза в заголовке и первом абзаце, три подзаголовка, чужих цифр нет. Без вашей кнопки она не выйдет.',
+            },
+            {
+              kind: 'draft',
+              label: 'Статья · блог автосервиса «Мотор»',
+              text: 'Как понять, что пора менять масло. Многие водители узнают об этом слишком поздно, поэтому мы собрали признаки в одном месте. Подзаголовки: «На что смотреть», «Что мы проверяем при визите», «Как записаться». Факты взяты только из вашего списка.',
+              approve: 'Одобрить статью',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Статья одобрена и отправлена на сайт. Следующая фраза из очереди будет в понедельник.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Один раз', text: 'Вы вставляете список фраз и факты о своём деле. Это основа для всех будущих статей.' },
+          { time: 'В понедельник', text: 'Агент берёт следующие фразы, пишет черновики, проверяет их и присылает вам с итогом проверки.' },
+          { time: 'Когда вам удобно', text: 'Вы читаете, правите и одобряете. Одобренный текст уходит на сайт.' },
+          { time: 'В пятницу', text: 'Короткий итог недели: сколько статей вышло, сколько ждёт вашего решения и сколько фраз осталось в очереди.' },
+        ],
+        integrations: ['WordPress', 'Tilda', 'Google Search Console', 'Яндекс Вебмастер', 'Telegraph и Telegram-канал', 'Telegram (черновики и одобрение владельцем)'],
+        alone: 'Берёт фразы по очереди, пишет черновики на ваших фактах, проверяет их и присылает на одобрение.',
+        waits: 'Ничего не выходит на сайт без вашей кнопки. Агент не придумывает цифры и цены, не обещает результат, не называет конкурентов и не включает автоматический режим.',
+        needs: [
+          'Список поисковых фраз, по которым вы хотите быть найдены. Подойдёт и короткий, дополнять можно в любой момент.',
+          'Факты о вашем деле: что вы делаете, как проходит работа, что входит в услугу. Только то, что вы готовы подтвердить.',
+          'Стоп-слова: названия конкурентов и всё, что вы не хотите видеть в статьях.',
+          'Место публикации: доступ к сайту или блогу, либо вы выкладываете одобренный текст сами.',
+          'Желаемое число статей в неделю.',
+        ],
+        faq: [
+          { q: 'Откуда агент берёт содержание статей?', a: 'Только из фактов, которые вы дали. Если фактов мало, статья получится короткой и с пометками, где вам нужно дополнить.' },
+          { q: 'Это не будет выглядеть как текст нейросети?', a: 'Агент пишет простыми словами и держится ваших фактов. Вы читаете каждую статью и правите перед публикацией. Без вашей кнопки ничего не выходит.' },
+          { q: 'Он обещает рост в поиске?', a: 'Нет. Поиск зависит от многого, и никто не может это обещать. Агент берёт на себя рутину: темы, черновики и проверку структуры.' },
+          { q: 'Можно ли подключить мой сайт?', a: 'Если у вас WordPress или Tilda, подключение возможно при наличии доступа. Пока доступа нет, одобренная статья приходит вам, и вы публикуете её сами.' },
+        ],
+      },
+      en: {
+        name: 'Blog and SEO autopilot',
+        headline: 'Every week your blog gets articles that answer your clients\' questions',
+        promise:
+          'You give the search phrases you want to be found by and a few facts about your business. The agent writes a draft using only those facts, checks it against search rules and sends it to you. An article reaches the site only after your button.',
+        result: 'your blog runs without your routine work: topics are sorted, drafts are ready and checked, and you only read and approve',
+        metaTitle: 'AI blog and SEO agent: articles for your phrases with owner approval | Fir Tech',
+        metaDescription:
+          'The agent writes blog articles for your search phrases and facts, checks the title, description and structure, sends them for approval and publishes only after your button.',
+        niches: [
+          { id: 'clinic', name: 'Clinics and salons', line: 'People search how to prepare for a visit and how services differ. The agent answers in your words and with your facts.' },
+          { id: 'auto', name: 'Car services', line: 'Questions about oil, tyres and inspection are searched all year round. One article answers once and works for long.' },
+          { id: 'school', name: 'Courses and schools', line: 'Parents and adult learners compare programmes. Articles help them understand before they call you.' },
+          { id: 'shop', name: 'Shops', line: 'How to choose, how to care, what to use instead. Such articles bring people who do not know your name yet.' },
+          { id: 'b2b', name: 'Services for business', line: 'Accounting, law, delivery. A clear article shows you know your field before the first conversation.' },
+        ],
+        pains: [
+          {
+            pain: 'A blog is started, two articles are written and then it is dropped: no time and no idea what to write about.',
+            fix: 'You paste a list of phrases once. The agent takes them in turn and prepares drafts every week by itself, within your limit.',
+          },
+          {
+            pain: 'Articles written by a neural network without control are full of invented figures and promises.',
+            fix: 'The agent uses only your facts. Code checks that the text has no foreign figures, links, promises or your stop words.',
+          },
+          {
+            pain: 'You have to think about titles, descriptions and structure so that search understands you.',
+            fix: 'Code checks the key phrase in the title and the first paragraph, the length of the title and description, subheadings and volume. Whatever failed is marked on the card.',
+          },
+        ],
+        does: [
+          'Accepts a list of search phrases with notes, such as who it is for or what to mention. A repeated phrase is not kept twice.',
+          'Once a week takes the next phrases from the queue, no more than your weekly article limit.',
+          'Writes a draft only from the facts you allowed, in plain words, without prices and promises.',
+          'Builds the page title and description itself instead of leaving them to the model.',
+          'Checks the article by rules: key phrase, length, subheadings, foreign figures, links, stop words.',
+          'Sends the article for approval together with the result of the checks. You edit in the same card.',
+          'After the button sends exactly your text to the site. Once a week sends a short summary.',
+        ],
+        demo: {
+          title: 'The agent prepares an article for the owner\'s phrase',
+          lead: 'This is one week. The example uses an invented car service and plays by itself.',
+          example: 'Example with an invented car service',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Topic queue · car service Motor',
+              text: 'The owner\'s list holds the phrase «how to tell it is time to change the oil». Note: write for ordinary drivers, without hard terms.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'The article for «how to tell it is time to change the oil» is ready. Checks passed: the phrase is in the title and the first paragraph, three subheadings, no foreign figures. It will not go out without your button.',
+            },
+            {
+              kind: 'draft',
+              label: 'Article · blog of car service Motor',
+              text: 'How to tell it is time to change the oil. Many drivers find out too late, so we put the signs in one place. Subheadings: «What to look at», «What we check during a visit», «How to book». The facts come only from your list.',
+              approve: 'Approve the article',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The article is approved and sent to the site. The next phrase from the queue comes on Monday.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Once', text: 'You paste a list of phrases and facts about your business. This is the base for every future article.' },
+          { time: 'On Monday', text: 'The agent takes the next phrases, writes drafts, checks them and sends them to you with the result of the checks.' },
+          { time: 'When it suits you', text: 'You read, edit and approve. The approved text goes to the site.' },
+          { time: 'On Friday', text: 'A short weekly summary: how many articles went out, how many wait for your decision and how many phrases are left in the queue.' },
+        ],
+        integrations: ['WordPress', 'Tilda', 'Google Search Console', 'Yandex Webmaster', 'Telegraph and a Telegram channel', 'Telegram (drafts and owner approval)'],
+        alone: 'Takes phrases in turn, writes drafts from your facts, checks them and sends them for approval.',
+        waits: 'Nothing reaches the site without your button. The agent never invents figures or prices, never promises a result, never names competitors and never switches to automatic mode.',
+        needs: [
+          'A list of search phrases you want to be found by. A short one is fine, and you can add to it at any time.',
+          'Facts about your business: what you do, how the work goes, what a service includes. Only what you are ready to confirm.',
+          'Stop words: names of competitors and anything you do not want in the articles.',
+          'A place to publish: access to your site or blog, or you post the approved text yourself.',
+          'The number of articles per week you want.',
+        ],
+        faq: [
+          { q: 'Where does the agent get the content of the articles?', a: 'Only from the facts you gave. If there are few facts, the article is short and marked where you need to add more.' },
+          { q: 'Will it not look like a text from a neural network?', a: 'The agent writes in plain words and keeps to your facts. You read every article and edit it before publishing. Nothing goes out without your button.' },
+          { q: 'Does it promise growth in search?', a: 'No. Search depends on many things and nobody can promise it. The agent takes the routine: topics, drafts and the structure check.' },
+          { q: 'Can my site be connected?', a: 'If you have WordPress or Tilda, a connection is possible once access exists. Until then the approved article comes to you and you publish it yourself.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)
