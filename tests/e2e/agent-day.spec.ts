@@ -465,3 +465,54 @@ test('blog-seo is in the sitemap', async ({ request }) => {
   expect(sitemap).toContain('/ru/ai-team/agent/blog-seo')
   expect(sitemap).toContain('/en/ai-team/agent/blog-seo')
 })
+
+// Day 10, 2026-12-28: /ai-team/agent/invoicing.
+test('invoicing page: renders, shows the price, the demo plays to the approval and finishes', async ({ page }) => {
+  const errors = watchErrors(page)
+  await open(page, '/ru/ai-team/agent/invoicing')
+  await expect(page.locator('h1')).toContainText('Закрыли сделку, а счёт и акт готовы к вашей кнопке')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('Новый')
+  const price = page.locator('[data-day-price]')
+  await expect(price.locator('[data-sub-setup]')).toContainText('270')
+  await expect(price.locator('[data-sub-monthly]')).toContainText('49')
+  await price.getByText('Свой API-ключ').click()
+  await expect(price.locator('[data-sub-monthly]')).toContainText('35')
+
+  const demo = page.locator('[data-day-demo]')
+  await demo.scrollIntoViewIfNeeded()
+  await expect(demo.locator('[data-demo-step="review"]')).toContainText('Заря')
+  const approve = demo.locator('[data-demo-approve]')
+  await expect(approve).toBeVisible({ timeout: 15_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'waiting')
+  await expect(demo.locator('[data-demo-step="done"]')).toHaveCount(0)
+  await approve.click()
+  await expect(demo.locator('[data-demo-step="done"]')).toContainText('отправлен клиенту', { timeout: 10_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'done')
+  await demo.locator('[data-demo-replay]').click()
+  await expect(demo.locator('[data-demo-step]')).toHaveCount(0)
+
+  await noHorizontalOverflow(page, 'invoicing page')
+  expect(errors).toEqual([])
+})
+
+test('invoicing page in English', async ({ page }) => {
+  await open(page, '/en/ai-team/agent/invoicing')
+  await expect(page.locator('h1')).toContainText('A deal is closed, the invoice and act are ready')
+  await expect(page.locator('[data-sub-setup]')).toContainText('270')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('New')
+})
+
+test('the catalogue lists invoicing as new', async ({ page }) => {
+  await open(page, '/ru/ai-team#agents')
+  await expect(page.locator('[data-agents-team="popular"]')).toHaveAttribute('aria-selected', 'true')
+  await page.locator('[data-agents-team="all"]').click()
+  const card = page.locator('[data-day-agent-card="invoicing"]')
+  await expect(card).toBeVisible()
+  await expect(card.locator('[data-new-badge]')).toHaveText('Новый')
+})
+
+test('invoicing is in the sitemap', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toContain('/ru/ai-team/agent/invoicing')
+  expect(sitemap).toContain('/en/ai-team/agent/invoicing')
+})

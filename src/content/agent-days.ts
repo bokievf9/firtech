@@ -1827,6 +1827,198 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'invoicing',
+    launch: '2026-12-28',
+    dept: 'backoffice',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Документы и счета',
+        headline: 'Закрыли сделку, а счёт и акт готовы к вашей кнопке, и вы не гоняетесь за должниками',
+        promise:
+          'Вы присылаете закрытую сделку: клиент, что сделано, сколько стоит. Агент собирает счёт или акт по вашим реквизитам, проверяет его и присылает вам. Клиенту документ уходит только после вашей кнопки. Если счёт не оплачен в срок, агент готовит вежливое напоминание, и оно тоже ждёт вас.',
+        result: 'каждая закрытая сделка получает аккуратный документ с правильным номером, а неоплаченные счета не теряются',
+        metaTitle: 'ИИ-агент документов и счетов: счёт, акт и напоминание с одобрением владельца | Fir Tech',
+        metaDescription:
+          'Агент готовит счета и акты по вашим реквизитам и суммам, проверяет их, присылает на одобрение и напоминает клиентам о неоплате вежливо и только после вашей кнопки.',
+        niches: [
+          { id: 'studio', name: 'Студии и агентства', line: 'Работ много, клиентов много, счета выставляются с опозданием. Агент делает черновик в день закрытия сделки.' },
+          { id: 'courses', name: 'Курсы и школы', line: 'Оплата по группам и по месяцам. Агент следит, кто оплатил, и готовит напоминание остальным.' },
+          { id: 'auto', name: 'Автосервисы', line: 'Акт выполненных работ нужен юридическим лицам после каждого визита. Агент готовит его по списку работ.' },
+          { id: 'b2b', name: 'Услуги для бизнеса', line: 'Бухгалтерия, доставка, обслуживание. Регулярные счета выходят одинаково аккуратно, без ручного набора.' },
+          { id: 'freelance', name: 'Частные специалисты', line: 'Фотограф, переводчик, мастер. Один человек не должен тратить вечер на оформление бумаг.' },
+        ],
+        pains: [
+          {
+            pain: 'Счёт выставляется через неделю после работы, потому что руки не доходят, а деньги приходят позже.',
+            fix: 'Вы присылаете сделку одной строкой. Агент собирает документ и присылает его вам на одобрение в тот же день.',
+          },
+          {
+            pain: 'В ручном счёте легко ошибиться: не та сумма, пропущена позиция, сбился номер.',
+            fix: 'Суммы и реквизиты берутся только из ваших данных, номера идут по порядку, а код проверяет клиента, позиции, цены и срок оплаты. Что вызвало сомнение, помечено в карточке.',
+          },
+          {
+            pain: 'Просить деньги неловко, поэтому неоплаченные счета тянутся и о них забывают.',
+            fix: 'После срока агент готовит спокойное напоминание по фиксированному шаблону. Вы решаете, отправлять ли его, и оплата останавливает напоминания сразу.',
+          },
+        ],
+        does: [
+          'Принимает закрытые сделки списком: клиент, контакт, позиции с количеством и ценой. Одну сделку не выставляет дважды.',
+          'Собирает счёт или акт из ваших реквизитов, позиций и сумм. Цены и итог считает код, а не модель.',
+          'Нумерует документы по порядку внутри года.',
+          'Проверяет: есть ли клиент и контакт, нет ли пустых позиций, нулевых цен и странного срока оплаты, не слишком ли велика сумма.',
+          'Присылает документ вам на одобрение. Правки вы вносите в той же карточке, клиенту уйдёт ваш текст.',
+          'После срока готовит напоминание о неоплаченном счёте, не чаще заданного интервала и не больше заданного числа раз.',
+          'Раз в неделю присылает короткий итог: сколько выставлено, оплачено и просрочено.',
+        ],
+        demo: {
+          title: 'Агент готовит счёт по закрытой сделке',
+          lead: 'Так выглядит один счёт. Это пример на вымышленной студии, он проигрывается сам.',
+          example: 'Пример на вымышленной студии',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Закрытая сделка · студия «Заря»',
+              text: 'Владелец прислал строку: клиент ООО «Ромашка», позиция «Фотосъёмка каталога», одна, по цене из договора. Контакт клиента указан.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Счёт готов. Реквизиты ваши, сумма из вашей строки, номер по порядку. Проверка пройдена: клиент и контакт указаны, позиций без цены нет. Клиенту он не уйдёт без вашей кнопки.',
+            },
+            {
+              kind: 'draft',
+              label: 'Счёт · для ООО «Ромашка»',
+              text: 'Счёт на оплату. Исполнитель: студия «Заря», реквизиты из ваших настроек. Клиент: ООО «Ромашка». Позиция: фотосъёмка каталога. Итого считается из вашей суммы. Срок оплаты указан по вашему правилу.',
+              approve: 'Одобрить и отправить',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Счёт отправлен клиенту. Если к сроку оплаты денег не будет, я подготовлю напоминание и покажу его вам.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Один раз', text: 'Вы даёте реквизиты, валюту, префикс номера и срок оплаты по умолчанию. Это основа для всех документов.' },
+          { time: 'Когда закрыта сделка', text: 'Вы присылаете строку со сделкой. Агент собирает счёт или акт и присылает вам с итогом проверки.' },
+          { time: 'Когда вам удобно', text: 'Вы читаете, правите и одобряете. Одобренный документ уходит клиенту, а если контакта нет, приходит вам.' },
+          { time: 'После срока оплаты', text: 'Если счёт не оплачен, агент готовит вежливое напоминание. Вы отправляете его кнопкой или оставляете как есть.' },
+          { time: 'В пятницу', text: 'Короткий итог недели: сколько документов выставлено, оплачено и просрочено.' },
+        ],
+        integrations: ['Google Таблицы', 'amoCRM и Bitrix24', '1С или другая учётная система', 'Почта (письмо клиенту)', 'WhatsApp Business', 'Telegram (документы и одобрение владельцем)'],
+        alone: 'Собирает документы из ваших данных, проверяет их, присылает на одобрение и готовит напоминания о неоплате.',
+        waits: 'Ничего не уходит клиенту без вашей кнопки: ни документ, ни напоминание. Агент не придумывает суммы и реквизиты, не угрожает клиенту, не меняет цены и не включает автоматический режим.',
+        needs: [
+          'Ваши реквизиты в том виде, в каком они должны стоять в документе.',
+          'Валюта и префикс номера, например «СЧ» или INV.',
+          'Список закрытых сделок: клиент, контакт, позиции, количество и цена. Подойдёт вставка строк в чат.',
+          'Правило срока оплаты и желаемое число напоминаний.',
+          'Для автоматической отправки: доступ к почте или WhatsApp Business. Пока доступа нет, одобренный документ приходит вам.',
+        ],
+        faq: [
+          { q: 'Откуда агент берёт суммы?', a: 'Только из ваших строк. Цены и итог считает код, модель к ним не прикасается. Если данных не хватает, в карточке будет пометка.' },
+          { q: 'Подойдёт ли это для налоговой отчётности?', a: 'Агент готовит рабочие документы по вашей форме. Требования к форме и учёту определяет ваш бухгалтер, и мы согласуем с ним шаблон.' },
+          { q: 'Он будет напоминать клиентам сам?', a: 'Нет. Он готовит текст по спокойному шаблону и показывает вам. Отправляется только то, что вы одобрили.' },
+          { q: 'Можно ли подключить мою таблицу или CRM?', a: 'Да, если есть доступ. Пока подключения нет, вы присылаете сделки списком, и всё работает так же.' },
+        ],
+      },
+      en: {
+        name: 'Documents and invoices',
+        headline: 'A deal is closed, the invoice and act are ready for your button, and you do not chase debtors',
+        promise:
+          'You send a closed deal: the client, what was done, what it costs. The agent builds an invoice or act from your requisites, checks it and sends it to you. The client gets the document only after your button. If an invoice is not paid on time, the agent prepares a polite reminder, and it waits for you too.',
+        result: 'every closed deal gets a tidy document with the right number, and unpaid invoices do not get lost',
+        metaTitle: 'AI documents and invoices agent: invoice, act and reminder with owner approval | Fir Tech',
+        metaDescription:
+          'The agent prepares invoices and acts from your requisites and amounts, checks them, sends them for approval and reminds clients about unpaid ones politely and only after your button.',
+        niches: [
+          { id: 'studio', name: 'Studios and agencies', line: 'There is a lot of work and many clients, and invoices go out late. The agent drafts one on the day the deal is closed.' },
+          { id: 'courses', name: 'Courses and schools', line: 'Payment by group and by month. The agent tracks who paid and prepares a reminder for the rest.' },
+          { id: 'auto', name: 'Car services', line: 'Companies need a completion act after every visit. The agent prepares it from the list of work.' },
+          { id: 'b2b', name: 'Services for business', line: 'Accounting, delivery, maintenance. Regular invoices go out equally tidy, without manual typing.' },
+          { id: 'freelance', name: 'Independent specialists', line: 'A photographer, a translator, a craftsman. One person should not spend an evening on paperwork.' },
+        ],
+        pains: [
+          {
+            pain: 'An invoice goes out a week after the work because there is no time, and the money comes later.',
+            fix: 'You send the deal as one line. The agent builds the document and sends it to you for approval the same day.',
+          },
+          {
+            pain: 'A manual invoice is easy to get wrong: a wrong amount, a missing line, a broken number.',
+            fix: 'Amounts and requisites come only from your data, numbers run in order, and code checks the client, lines, prices and due date. Anything doubtful is marked on the card.',
+          },
+          {
+            pain: 'Asking for money is awkward, so unpaid invoices drag on and get forgotten.',
+            fix: 'After the due date the agent prepares a calm reminder from a fixed template. You decide whether to send it, and payment stops reminders at once.',
+          },
+        ],
+        does: [
+          'Accepts closed deals as a list: client, contact, lines with quantity and price. A deal is never invoiced twice.',
+          'Builds an invoice or act from your requisites, lines and amounts. Code calculates prices and totals, not the model.',
+          'Numbers documents in order within the year.',
+          'Checks that the client and contact are there, that no line is empty or has a zero price, that the due date makes sense and that the total is not unusually large.',
+          'Sends the document to you for approval. You edit in the same card, and the client gets your text.',
+          'After the due date prepares a reminder about the unpaid invoice, no more often than the set gap and no more times than the set limit.',
+          'Once a week sends a short summary: how many were issued, paid and overdue.',
+        ],
+        demo: {
+          title: 'The agent prepares an invoice for a closed deal',
+          lead: 'This is one invoice. The example uses an invented studio and plays by itself.',
+          example: 'Example with an invented studio',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Closed deal · studio Zarya',
+              text: 'The owner sent a line: client Romashka LLC, one item «Catalogue photo shoot», at the price from the contract. The client contact is given.',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'The invoice is ready. The requisites are yours, the amount comes from your line, the number follows the order. Checks passed: the client and contact are set, no line without a price. It will not reach the client without your button.',
+            },
+            {
+              kind: 'draft',
+              label: 'Invoice · for Romashka LLC',
+              text: 'Invoice for payment. Contractor: studio Zarya, requisites from your settings. Client: Romashka LLC. Item: catalogue photo shoot. The total is calculated from your amount. The due date follows your rule.',
+              approve: 'Approve and send',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The invoice was sent to the client. If the money has not arrived by the due date, I will prepare a reminder and show it to you.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Once', text: 'You give your requisites, currency, number prefix and the default payment term. This is the base for every document.' },
+          { time: 'When a deal closes', text: 'You send a line with the deal. The agent builds an invoice or act and sends it to you with the result of the checks.' },
+          { time: 'When it suits you', text: 'You read, edit and approve. The approved document goes to the client, or to you if there is no contact.' },
+          { time: 'After the due date', text: 'If the invoice is unpaid, the agent prepares a polite reminder. You send it with a button or leave it.' },
+          { time: 'On Friday', text: 'A short weekly summary: how many documents were issued, paid and overdue.' },
+        ],
+        integrations: ['Google Sheets', 'amoCRM and Bitrix24', '1C or another accounting system', 'Email (a message to the client)', 'WhatsApp Business', 'Telegram (documents and owner approval)'],
+        alone: 'Builds documents from your data, checks them, sends them for approval and prepares reminders about unpaid ones.',
+        waits: 'Nothing goes to a client without your button: neither a document nor a reminder. The agent never invents amounts or requisites, never threatens a client, never changes prices and never switches to automatic mode.',
+        needs: [
+          'Your requisites as they must appear in the document.',
+          'The currency and a number prefix, for example INV.',
+          'A list of closed deals: client, contact, lines, quantity and price. Pasting lines into the chat is enough.',
+          'The payment term rule and how many reminders you want.',
+          'For automatic sending: access to email or WhatsApp Business. Until then the approved document comes to you.',
+        ],
+        faq: [
+          { q: 'Where does the agent get the amounts?', a: 'Only from your lines. Code calculates prices and totals, and the model does not touch them. If data is missing, the card carries a note.' },
+          { q: 'Is it suitable for tax reporting?', a: 'The agent prepares working documents in your form. The form and accounting requirements are set by your accountant, and we agree the template with them.' },
+          { q: 'Will it remind clients by itself?', a: 'No. It prepares the text from a calm template and shows it to you. Only what you approved is sent.' },
+          { q: 'Can my sheet or CRM be connected?', a: 'Yes, once access exists. Until then you send deals as a list and everything works the same way.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)
