@@ -2019,6 +2019,196 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'support-247',
+    launch: '2026-12-29',
+    dept: 'support',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Поддержка клиентов 24/7',
+        headline: 'Клиент пишет в любое время, а готовый ответ уже ждёт вашей кнопки, и на вопрос вы не отвечаете в десятый раз',
+        promise:
+          'Клиенты пишут вам в мессенджерах и на сайте. Агент находит ответ в ваших готовых ответах, пишет черновик и присылает вам. Клиент получает его только после вашей кнопки. Если вопрос о возврате денег, жалоба или юрист, агент ничего не отвечает, а сразу зовёт вас.',
+        result: 'на типовые вопросы клиентов готов ваш собственный ответ, а сложные разговоры сразу попадают к вам',
+        metaTitle: 'ИИ-агент поддержки клиентов: ответы из ваших готовых ответов с одобрением владельца | Fir Tech',
+        metaDescription:
+          'Агент отвечает на типовые вопросы клиентов вашими готовыми ответами, готовит черновик с одобрением владельца и сразу зовёт человека, если вопрос о деньгах или жалоба.',
+        niches: [
+          { id: 'salon', name: 'Салоны и студии', line: 'Спрашивают адрес, часы работы и как записаться. Эти ответы у вас уже есть, агент берёт их слово в слово.' },
+          { id: 'clinic', name: 'Клиники', line: 'Вопросы о подготовке к визиту и графике повторяются. О диагнозах агент не говорит и передаёт вопрос врачу или администратору.' },
+          { id: 'shop', name: 'Интернет-магазины', line: 'Где заказ, как обменять, как оплатить. Типовое готово сразу, спорное идёт к вам.' },
+          { id: 'courses', name: 'Курсы и школы', line: 'Расписание, формат занятий, как пройти пробный урок. Агент отвечает по вашим правилам.' },
+          { id: 'service', name: 'Сервисы и мастера', line: 'Клиент пишет вечером и ждёт ответа. К утру у вас уже лежит готовый черновик.' },
+        ],
+        pains: [
+          {
+            pain: 'Одни и те же вопросы приходят каждый день, и на них уходит время, которое нужно для дела.',
+            fix: 'Вы один раз записываете свои ответы. Агент подбирает подходящий и присылает вам готовым, вы только нажимаете кнопку.',
+          },
+          {
+            pain: 'Клиент написал вечером или в выходной и ушёл к тем, кто ответил быстрее.',
+            fix: 'Черновик готов сразу, в любое время суток. Днём вы одобряете его одним нажатием, а если ответа долго нет, агент напоминает вам о нём.',
+          },
+          {
+            pain: 'Автоответчик может сказать лишнее: пообещать возврат, назвать цену или поспорить с недовольным.',
+            fix: 'О деньгах, жалобах и юристах агент не отвечает вообще, а зовёт вас. В остальных ответах нет цен, сроков и обещаний, которых вы не писали.',
+          },
+        ],
+        does: [
+          'Принимает сообщения клиентов списком или из подключённого канала. Одно сообщение даёт одну карточку, повтор не создаёт новой.',
+          'Ищет ответ среди ваших готовых ответов по ключевым словам. Если совпадение надёжное, берёт ваш текст слово в слово.',
+          'Если готового ответа нет, пишет осторожный черновик только из ваших фактов или сообщает клиенту, что вопрос передан коллеге.',
+          'Темы денег, жалоб и юристов никогда не отвечает сам: сразу присылает вам сигнал без черновика.',
+          'Присылает черновик вам на одобрение. Вы можете поправить текст, клиенту уйдёт ваш вариант.',
+          'В рабочие часы напоминает вам об обращении, которое ждёт ответа дольше установленного срока. Ночью молчит.',
+          'Раз в неделю присылает короткий итог: сколько обращений пришло, сколько отвечено и сколько передано человеку.',
+        ],
+        demo: {
+          title: 'Агент готовит ответ клиенту вечером',
+          lead: 'Так выглядит один вопрос. Это пример на вымышленном салоне, он проигрывается сам.',
+          example: 'Пример на вымышленном салоне',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Сообщение клиента · салон «Лотос»',
+              text: 'Вечером пишет клиентка: «Здравствуйте! До скольки вы работаете в субботу и где вас найти?»',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Вопрос про часы работы и адрес. Нашёл ваши готовые ответы на оба. Это обычная тема, возврата и жалобы нет. Черновик ниже, клиентке он не уйдёт без вашей кнопки.',
+            },
+            {
+              kind: 'draft',
+              label: 'Ответ · клиентке',
+              text: 'Здравствуйте! Это ваш готовый ответ о часах работы и ваш готовый ответ об адресе, слово в слово. Ничего нового агент не добавил.',
+              approve: 'Одобрить и отправить',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Ответ отправлен клиентке. Если придёт вопрос о возврате денег, я не стану отвечать и сразу позову вас.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Один раз', text: 'Вы записываете свои ответы на частые вопросы и слова, при которых нужен человек. Это основа всех ответов.' },
+          { time: 'Когда пришло сообщение', text: 'Агент подбирает ответ и присылает вам черновик. Если тема чувствительная, присылает сигнал без черновика.' },
+          { time: 'Когда вам удобно', text: 'Вы читаете, правите и одобряете. Одобренный ответ уходит клиенту, а если контакта нет, приходит вам.' },
+          { time: 'Если ответа долго нет', text: 'В рабочие часы агент один раз напомнит вам об обращении, которое ждёт слишком долго.' },
+          { time: 'В пятницу', text: 'Короткий итог недели: сколько обращений пришло, отвечено и передано человеку.' },
+        ],
+        integrations: ['Telegram', 'WhatsApp Business', 'Instagram (сообщения бизнес-аккаунта)', 'Чат на вашем сайте', 'Google Таблицы (список готовых ответов)'],
+        alone: 'Принимает вопросы клиентов, подбирает ответ из ваших готовых ответов, готовит черновик и следит за сроком ответа.',
+        waits: 'Ничего не уходит клиенту без вашей кнопки. Агент не отвечает о деньгах, жалобах и юристах, не называет цен, сроков и скидок, не обещает возвраты и не включает автоматический режим.',
+        needs: [
+          'Ваши ответы на частые вопросы: адрес, часы работы, как записаться, как оплатить, что делать при переносе.',
+          'Список слов, при которых нужен только человек, например возврат и жалоба. Базовый список мы дадим сами.',
+          'Ваши рабочие часы, чтобы напоминание не приходило ночью.',
+          'Для автоматического приёма и отправки: доступ к Telegram, WhatsApp Business или Instagram. Пока доступа нет, вы вставляете сообщения списком, а одобренный ответ приходит вам.',
+        ],
+        faq: [
+          { q: 'Что агент отвечает сам, а что нет?', a: 'Сам он ничего не отправляет. Он готовит черновик из ваших ответов, и клиент получает его после вашей кнопки. О деньгах, жалобах и юристах черновика нет вообще, только сигнал вам.' },
+          { q: 'Что, если ответа в моих готовых ответах нет?', a: 'Агент подготовит осторожный черновик только из ваших фактов или скажет клиенту, что вопрос передан коллеге. Цен, сроков и обещаний в нём не будет.' },
+          { q: 'Можно ли поставить его на автоматический ответ?', a: 'Нет. Ответы клиентам идут только через вашу кнопку, и даже после многих одобрений автоматический режим не включается.' },
+          { q: 'Как подключить Telegram или WhatsApp?', a: 'Нужен доступ вашего бизнес-аккаунта, и мы подключим его вместе с вами. Пока доступа нет, вы вставляете сообщения клиентов списком, и всё работает так же.' },
+        ],
+      },
+      en: {
+        name: 'Customer support 24/7',
+        headline: 'A client writes at any hour and a ready answer is already waiting for your button, so you stop answering the same question for the tenth time',
+        promise:
+          'Clients write to you in messengers and on your site. The agent finds the answer in your own ready answers, writes a draft and sends it to you. The client gets it only after your button. If the question is about a refund, a complaint or a lawyer, the agent replies to nothing and calls you at once.',
+        result: 'typical client questions already have your own answer ready, and difficult conversations reach you at once',
+        metaTitle: 'AI customer support agent: answers from your own ready answers with owner approval | Fir Tech',
+        metaDescription:
+          'The agent answers typical client questions with your ready answers, prepares a draft for owner approval and calls a person at once when the question is about money or a complaint.',
+        niches: [
+          { id: 'salon', name: 'Salons and studios', line: 'People ask for the address, opening hours and how to book. You already have these answers, the agent takes them word for word.' },
+          { id: 'clinic', name: 'Clinics', line: 'Questions about preparing for a visit and the schedule repeat. The agent never discusses diagnoses and passes the question to a doctor or administrator.' },
+          { id: 'shop', name: 'Online shops', line: 'Where is my order, how to exchange, how to pay. The typical answer is ready at once, the disputed one goes to you.' },
+          { id: 'courses', name: 'Courses and schools', line: 'Schedule, lesson format, how to take a trial lesson. The agent answers by your rules.' },
+          { id: 'service', name: 'Services and craftsmen', line: 'A client writes in the evening and waits. By morning a ready draft is waiting for you.' },
+        ],
+        pains: [
+          {
+            pain: 'The same questions arrive every day and take time that the real work needs.',
+            fix: 'You write your answers once. The agent picks the right one and sends it to you ready, and you only press a button.',
+          },
+          {
+            pain: 'A client wrote in the evening or at the weekend and left for whoever answered faster.',
+            fix: 'The draft is ready at once, at any hour. In the day you approve it with one press, and if there is no answer for long, the agent reminds you.',
+          },
+          {
+            pain: 'An auto-responder can say too much: promise a refund, name a price or argue with an unhappy client.',
+            fix: 'On money, complaints and lawyers the agent does not answer at all and calls you. Other answers hold no prices, terms or promises that you did not write.',
+          },
+        ],
+        does: [
+          'Takes client messages as a list or from a connected channel. One message makes one card, a repeat does not make another.',
+          'Looks for the answer among your ready answers by keywords. When the match is solid, it takes your text word for word.',
+          'If there is no ready answer, it writes a careful draft only from your facts, or tells the client that the question was passed to a colleague.',
+          'Never answers topics of money, complaints and lawyers itself: it sends you an alert at once with no draft.',
+          'Sends the draft to you for approval. You can edit the text, and the client gets your version.',
+          'In working hours reminds you about an inquiry that has waited longer than the set time. Stays silent at night.',
+          'Once a week sends a short summary: how many inquiries came, how many were answered and how many were passed to a person.',
+        ],
+        demo: {
+          title: 'The agent prepares an answer for a client in the evening',
+          lead: 'This is one question. The example uses an invented salon and plays by itself.',
+          example: 'Example with an invented salon',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Client message · salon Lotus',
+              text: 'In the evening a client writes: «Hello! Until what time are you open on Saturday and where can I find you?»',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'A question about opening hours and the address. I found your ready answers to both. It is an ordinary topic, no refund or complaint. The draft is below and will not reach the client without your button.',
+            },
+            {
+              kind: 'draft',
+              label: 'Answer · to the client',
+              text: 'Hello! This is your ready answer about opening hours and your ready answer about the address, word for word. The agent added nothing new.',
+              approve: 'Approve and send',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The answer was sent to the client. If a question about a refund arrives, I will not answer and will call you at once.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Once', text: 'You write your answers to frequent questions and the words that need a person. This is the base of every answer.' },
+          { time: 'When a message arrives', text: 'The agent picks an answer and sends you a draft. If the topic is sensitive, it sends an alert with no draft.' },
+          { time: 'When it suits you', text: 'You read, edit and approve. The approved answer goes to the client, or to you if there is no contact.' },
+          { time: 'If there is no answer for long', text: 'In working hours the agent reminds you once about an inquiry that has waited too long.' },
+          { time: 'On Friday', text: 'A short weekly summary: how many inquiries came, were answered and were passed to a person.' },
+        ],
+        integrations: ['Telegram', 'WhatsApp Business', 'Instagram (business account messages)', 'Chat on your website', 'Google Sheets (the list of ready answers)'],
+        alone: 'Takes client questions, picks an answer from your ready answers, prepares a draft and watches the response time.',
+        waits: 'Nothing goes to a client without your button. The agent does not answer about money, complaints or lawyers, never names prices, terms or discounts, never promises refunds and never switches to automatic mode.',
+        needs: [
+          'Your answers to frequent questions: address, opening hours, how to book, how to pay, what to do when rescheduling.',
+          'A list of words that need a person only, for example refund and complaint. We provide a basic list ourselves.',
+          'Your working hours, so that a reminder does not arrive at night.',
+          'For automatic receiving and sending: access to Telegram, WhatsApp Business or Instagram. Until then you paste messages as a list and the approved answer comes to you.',
+        ],
+        faq: [
+          { q: 'What does the agent answer itself and what not?', a: 'It sends nothing itself. It prepares a draft from your answers, and the client gets it after your button. For money, complaints and lawyers there is no draft at all, only an alert to you.' },
+          { q: 'What if my ready answers have no answer?', a: 'The agent prepares a careful draft only from your facts, or tells the client that the question was passed to a colleague. It holds no prices, terms or promises.' },
+          { q: 'Can it be set to answer automatically?', a: 'No. Answers to clients go only through your button, and even after many approvals automatic mode does not switch on.' },
+          { q: 'How do I connect Telegram or WhatsApp?', a: 'We need access to your business account and connect it together with you. Until then you paste client messages as a list and everything works the same way.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)

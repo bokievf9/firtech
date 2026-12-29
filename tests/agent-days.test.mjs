@@ -81,6 +81,7 @@ test('day agents: the price is a pricing default, editable, and the page and the
   assert.deepEqual(defaultPricing.agentTypePrices['client-search'], { setup: 290, monthly: 52, byokMonthly: 37 })
   assert.deepEqual(defaultPricing.agentTypePrices['blog-seo'], { setup: 240, monthly: 45, byokMonthly: 32 })
   assert.deepEqual(defaultPricing.agentTypePrices.invoicing, { setup: 270, monthly: 49, byokMonthly: 35 })
+  assert.deepEqual(defaultPricing.agentTypePrices['support-247'], { setup: 280, monthly: 52, byokMonthly: 37 })
   // an unknown type falls back to the generic agent subscription
   assert.deepEqual(lib.dayAgentPrice('nope'), defaultPricing.agentSubscription)
 })
@@ -183,7 +184,17 @@ test('invoicing: the tenth day agent', () => {
   assert.equal(a.trust, 'propose')
   assert.equal(a.copy.ru.name, 'Документы и счета')
   assert.equal(a.copy.en.name, 'Documents and invoices')
-  assert.equal(lib.latestNewDayAgents(1, new Date('2026-12-28T09:00:00Z'))[0].id, 'invoicing')
+  assert.ok(lib.newDayAgents(new Date('2026-12-28T09:00:00Z')).some((x) => x.id === 'invoicing'))
+})
+
+test('support-247: the eleventh day agent', () => {
+  const a = lib.dayAgent('support-247')
+  assert.equal(a.launch, '2026-12-29')
+  assert.equal(a.dept, 'support')
+  assert.equal(a.trust, 'propose')
+  assert.equal(a.copy.ru.name, 'Поддержка клиентов 24/7')
+  assert.equal(a.copy.en.name, 'Customer support 24/7')
+  assert.equal(lib.latestNewDayAgents(1, new Date('2026-12-29T09:00:00Z'))[0].id, 'support-247')
 })
 
 test('day agents: «Новый» for NEW_DAYS days, the path is in the sitemap list, the page and the catalogue read the list', () => {
