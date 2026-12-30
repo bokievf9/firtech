@@ -2209,6 +2209,196 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'hr-screening',
+    launch: '2026-12-30',
+    dept: 'backoffice',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'HR: отбор кандидатов',
+        headline: 'Откликов много, а времени читать каждый нет: агент сверяет их с вашими требованиями и показывает, с кого начать',
+        promise:
+          'Отклики приходят из разных мест. Агент читает каждый и сверяет только с теми требованиями, которые записали вы: опыт, навыки, график, язык. Вам он присылает короткую карточку с пояснением по каждому пункту. Приглашение или отказ кандидату уходит после вашей кнопки, а решение о человеке всегда остаётся за вами.',
+        result: 'каждый отклик прочитан и сверен с вашими требованиями, а вы тратите время только на разговоры с теми, кто подходит',
+        metaTitle: 'ИИ-агент для отбора кандидатов: сверка откликов с вашими требованиями и одобрение владельца | Fir Tech',
+        metaDescription:
+          'Агент читает отклики, сверяет их с требованиями вакансии, которые записали вы, и готовит приглашение или вежливый ответ. Решение о кандидате и отправка остаются за вами.',
+        niches: [
+          { id: 'shop', name: 'Магазины и торговые точки', line: 'Продавцов и кассиров набирают постоянно. Агент сразу видит, кто подходит по графику и району.' },
+          { id: 'cafe', name: 'Кафе и рестораны', line: 'Отклики на официантов и поваров приходят пачками. Вы видите пояснение по каждому, а не читаете всё подряд.' },
+          { id: 'salon', name: 'Салоны красоты', line: 'Мастера пишут и присылают портфолио. Агент сверяет услуги и опыт с тем, что нужно вам.' },
+          { id: 'clinic', name: 'Клиники', line: 'Администраторы и помощники врачей. Нужные документы и график проверяются по вашему списку.' },
+          { id: 'service', name: 'Сервисы и мастерские', line: 'Нужен мастер на конкретный вид работ. Агент ищет в отклике именно этот навык.' },
+        ],
+        pains: [
+          {
+            pain: 'Откликов десятки, часть из них не по делу, и разбор съедает вечер.',
+            fix: 'Агент читает каждый отклик сам и присылает короткую карточку с пояснением по каждому требованию. Вы читаете только карточки.',
+          },
+          {
+            pain: 'Хороший кандидат написал первым и не дождался ответа, потому что вы были заняты.',
+            fix: 'Отклик разобран сразу, а приглашение готово ещё до вашей проверки. Вам остаётся нажать кнопку.',
+          },
+          {
+            pain: 'Автоматический отбор может отсеять человека по неверной причине или по признакам, которые нельзя учитывать.',
+            fix: 'Агент сверяет только с вашими рабочими требованиями. Возраст, пол, национальность, семья и подобное он не оценивает. Отказать кандидату может только человек.',
+          },
+        ],
+        does: [
+          'Принимает отклики списком или из подключённого источника. Один отклик даёт одну карточку, повтор не создаёт новой.',
+          'Сверяет отклик с требованиями вакансии, которые записали вы, и пишет по каждому пункту: подходит, не видно или нет.',
+          'Не оценивает возраст, пол, национальность, семейное положение и другое, что не относится к работе. Такие слова в отклике агент не использует.',
+          'Не отказывает сам. Даже если подходящих требований мало, карточка уходит вам с пояснением, а решение принимаете вы.',
+          'Готовит приглашение на разговор или вежливый ответ и присылает вам на одобрение. Кандидат получает текст только после вашей кнопки.',
+          'Если кандидат спрашивает про оплату, условия договора или юридические вопросы, агент не отвечает, а сразу зовёт вас.',
+          'Раз в неделю присылает короткий итог: сколько откликов пришло, сколько приглашено и сколько ждёт вашего решения.',
+        ],
+        demo: {
+          title: 'Агент разбирает один отклик на вакансию',
+          lead: 'Так выглядит один отклик. Это пример на вымышленном кафе, он проигрывается сам.',
+          example: 'Пример на вымышленном кафе',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Отклик · кафе «Чинара», вакансия официанта',
+              text: 'Приходит отклик: «Работала официанткой два года в кафе у площади. Могу в вечерние смены и по выходным. Живу недалеко от кафе.»',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Сверил с вашими требованиями. Опыт официанта: подходит. Вечерние смены и выходные: подходит. Расстояние до кафе: подходит. Знание кассы: в отклике не видно, спросим на разговоре. Приглашение ниже, кандидатке оно не уйдёт без вашей кнопки.',
+            },
+            {
+              kind: 'draft',
+              label: 'Ответ · кандидатке',
+              text: 'Здравствуйте! Спасибо за отклик на вакансию официанта в кафе «Чинара». Приглашаем вас познакомиться. Напишите, когда вам удобно прийти, и мы подтвердим время.',
+              approve: 'Одобрить и отправить',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Приглашение отправлено. Решение о кандидатке остаётся за вами. Я записал, что про кассу нужно спросить при встрече.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Один раз', text: 'Вы записываете требования вакансии: что обязательно, что желательно, какой график. Это основа всех карточек.' },
+          { time: 'Когда пришёл отклик', text: 'Агент читает его и присылает вам карточку с пояснением по каждому требованию.' },
+          { time: 'Когда вам удобно', text: 'Вы смотрите карточки, правите текст приглашения и одобряете. Одобренный текст уходит кандидату.' },
+          { time: 'Если решения долго нет', text: 'В рабочие часы агент один раз напомнит вам о кандидатах, которые ждут ответа дольше срока.' },
+          { time: 'В пятницу', text: 'Короткий итог недели: сколько откликов пришло, сколько приглашено и сколько ждёт решения.' },
+        ],
+        integrations: ['Telegram', 'Сайты вакансий (rabota.kz, hh.kz, их аналоги в вашей стране)', 'Электронная почта с откликами', 'Google Таблицы (список кандидатов)', 'Instagram (сообщения бизнес-аккаунта)'],
+        alone: 'Принимает отклики, сверяет их с вашими рабочими требованиями, пишет пояснение по каждому пункту и готовит черновик ответа.',
+        waits: 'Ни одно сообщение не уходит кандидату без вашей кнопки. Агент не отказывает, не оценивает личные признаки, не называет оплату и условия договора и не включает автоматический режим.',
+        needs: [
+          'Требования вакансии: что обязательно, что желательно, график и место работы.',
+          'Ваш порядок общения: как проходит первый разговор и что вы пишете приглашённым.',
+          'Откуда приходят отклики: сайт вакансий, почта, мессенджер или список, который вы вставляете сами.',
+          'Для автоматического приёма откликов: доступ к вашему аккаунту работодателя, почте или мессенджеру. Пока доступа нет, вы вставляете отклики списком, а одобренный ответ приходит вам.',
+        ],
+        faq: [
+          { q: 'Агент сам решает, кого взять?', a: 'Нет. Он сверяет отклик с вашими требованиями и объясняет по каждому пункту. Решение о человеке и любой отказ остаются за вами.' },
+          { q: 'Что, если в отклике мало данных?', a: 'Агент так и напишет: по этому пункту в отклике не видно. Он не додумывает, а предлагает спросить на разговоре.' },
+          { q: 'Учитывает ли агент возраст, пол или национальность?', a: 'Нет. Он сверяет только рабочие требования, которые записали вы, и не использует личные признаки, не связанные с работой.' },
+          { q: 'Как подключить сайт вакансий или почту?', a: 'Нужен доступ вашего аккаунта работодателя или почтового ящика, и мы подключим его вместе с вами. Пока доступа нет, вы вставляете отклики списком, и всё работает так же.' },
+        ],
+      },
+      en: {
+        name: 'HR: candidate screening',
+        headline: 'There are many applications and no time to read each one: the agent checks them against your requirements and shows where to start',
+        promise:
+          'The agent reads each application and checks it only against the requirements that you wrote: experience, skills, schedule. It sends you a short card with a note on every point. Any message goes to the candidate after your button, and the decision about a person stays with you.',
+        result: 'every application is read and checked against your requirements, and you spend time only on talking to those who fit',
+        metaTitle: 'AI agent for candidate screening: checks applications against your requirements, owner approval | Fir Tech',
+        metaDescription:
+          'The agent reads applications, checks them against the vacancy requirements that you wrote, and prepares an invitation or a polite reply. The decision about a candidate and sending stay with you.',
+        niches: [
+          { id: 'shop', name: 'Shops and retail points', line: 'Sellers and cashiers are hired all the time. The agent sees at once who fits the schedule and the district.' },
+          { id: 'cafe', name: 'Cafes and restaurants', line: 'Applications for waiters and cooks come in batches. You see a note on each one instead of reading everything in a row.' },
+          { id: 'salon', name: 'Beauty salons', line: 'Masters write and send a portfolio. The agent checks the services and experience against what you need.' },
+          { id: 'clinic', name: 'Clinics', line: 'Administrators and doctors\' assistants. Required documents and schedule are checked against your list.' },
+          { id: 'service', name: 'Services and workshops', line: 'You need a craftsman for one kind of work. The agent looks for exactly this skill in the application.' },
+        ],
+        pains: [
+          {
+            pain: 'There are dozens of applications, some are off topic, and sorting them takes the whole evening.',
+            fix: 'The agent reads every application itself and sends a short card with a note on each requirement. You read only the cards.',
+          },
+          {
+            pain: 'A good candidate wrote first and did not wait for an answer because you were busy.',
+            fix: 'The application is sorted at once and the invitation is ready before your check. You only press a button.',
+          },
+          {
+            pain: 'Automatic screening can drop a person for a wrong reason or by traits that must not be considered.',
+            fix: 'The agent checks only against your work requirements. It does not judge age, gender, nationality, family and the like. Only a person can refuse a candidate.',
+          },
+        ],
+        does: [
+          'Takes applications as a list or from a connected source. One application makes one card, a repeat does not make another.',
+          'Checks the application against the vacancy requirements that you wrote and notes each point: fits, not visible or no.',
+          'Does not judge age, gender, nationality, family status or anything else that is not about the work. The agent does not use such words from an application.',
+          'Never refuses on its own. Even when few requirements fit, the card comes to you with a note and you decide.',
+          'Prepares an invitation to talk or a polite reply and sends it to you for approval. The candidate gets the text only after your button.',
+          'If a candidate asks about pay, contract terms or legal questions, the agent does not answer and calls you at once.',
+          'Once a week sends a short summary: how many applications came, how many were invited and how many wait for your decision.',
+        ],
+        demo: {
+          title: 'The agent sorts one application for a vacancy',
+          lead: 'This is one application. The example uses an invented cafe and plays by itself.',
+          example: 'Example with an invented cafe',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Application · cafe Chinar, waiter vacancy',
+              text: 'An application arrives: «I worked as a waitress for two years in a cafe by the square. I can take evening shifts and weekends. I live close to the cafe.»',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'I checked it against your requirements. Waiter experience: fits. Evening shifts and weekends: fits. Distance to the cafe: fits. Cash register skill: not visible in the application, we ask at the talk. The invitation is below and will not reach the candidate without your button.',
+            },
+            {
+              kind: 'draft',
+              label: 'Reply · to the candidate',
+              text: 'Hello! Thank you for applying for the waiter vacancy at the cafe Chinar. We invite you to meet us. Write when it suits you to come and we will confirm the time.',
+              approve: 'Approve and send',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The invitation was sent. The decision about the candidate stays with you. I noted that the cash register should be asked about at the meeting.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Once', text: 'You write the vacancy requirements: what is a must, what is a plus, what schedule. This is the base of every card.' },
+          { time: 'When an application arrives', text: 'The agent reads it and sends you a card with a note on each requirement.' },
+          { time: 'When it suits you', text: 'You look at the cards, edit the invitation text and approve. The approved text goes to the candidate.' },
+          { time: 'If there is no decision for long', text: 'In working hours the agent reminds you once about candidates who have waited longer than the set time.' },
+          { time: 'On Friday', text: 'A short weekly summary: how many applications came, how many were invited and how many wait for a decision.' },
+        ],
+        integrations: ['Telegram', 'Job sites (rabota.kz, hh.kz, their equivalents in your country)', 'E-mail with applications', 'Google Sheets (the list of candidates)', 'Instagram (business account messages)'],
+        alone: 'Takes applications, checks them against your work requirements, notes each point and prepares a draft reply.',
+        waits: 'No message goes to a candidate without your button. The agent does not refuse, does not judge personal traits, never names pay or contract terms and never switches to automatic mode.',
+        needs: [
+          'The vacancy requirements: what is a must, what is a plus, the schedule and the place of work.',
+          'Your order of talking: how the first conversation goes and what you write to invited people.',
+          'Where applications come from: a job site, e-mail, a messenger or a list that you paste yourself.',
+          'For automatic receiving of applications: access to your employer account, mailbox or messenger. Until then you paste applications as a list and the approved reply comes to you.',
+        ],
+        faq: [
+          { q: 'Does the agent decide whom to hire?', a: 'No. It checks the application against your requirements and explains each point. The decision about a person and any refusal stay with you.' },
+          { q: 'What if the application has little data?', a: 'The agent says so: this point is not visible in the application. It does not guess and suggests asking at the talk.' },
+          { q: 'Does the agent consider age, gender or nationality?', a: 'No. It checks only the work requirements that you wrote and does not use personal traits that are not about the work.' },
+          { q: 'How do I connect a job site or mail?', a: 'We need access to your employer account or mailbox and connect it together with you. Until then you paste applications as a list and everything works the same way.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)

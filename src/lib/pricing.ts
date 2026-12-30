@@ -159,6 +159,7 @@ export const defaultPricing: Pricing = {
     'blog-seo': { setup: 240, monthly: 45, byokMonthly: 32 },
     invoicing: { setup: 270, monthly: 49, byokMonthly: 35 },
     'support-247': { setup: 280, monthly: 52, byokMonthly: 37 },
+    'hr-screening': { setup: 250, monthly: 45, byokMonthly: 32 },
   },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,
