@@ -2399,6 +2399,196 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'marketplace-seller',
+    launch: '2026-12-31',
+    dept: 'sales',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Продавец маркетплейса',
+        headline: 'Покупатели на Kaspi и Uzum получают ответ, остатки под присмотром, а цену вы меняете только сами',
+        promise:
+          'Агент читает вопросы покупателей к вашим карточкам и готовит ответ из ваших собственных формулировок. Следит за остатками и сообщает, когда товар заканчивается. Видит цену конкурента и предлагает свою, но не ниже границы, которую задали вы. Ответ и новая цена применяются только после вашей кнопки.',
+        result: 'вопросы покупателей не остаются без ответа, вы узнаёте о конце товара заранее, а цену меняете осознанно, с понятной нижней границей',
+        metaTitle: 'ИИ-агент для продавца на Kaspi и Uzum: ответы покупателям, остатки и цены с вашим одобрением | Fir Tech',
+        metaDescription:
+          'Агент готовит ответы покупателям из ваших формулировок, следит за остатками и предлагает цену не ниже вашей границы. Ответ и цена применяются только после вашего одобрения.',
+        niches: [
+          { id: 'home', name: 'Товары для дома', line: 'Покупатели спрашивают про размер, материал и гарантию. Ответы вы пишете один раз, дальше агент берёт их из вашего списка.' },
+          { id: 'electronics', name: 'Электроника и аксессуары', line: 'Вопросов про совместимость много, конкурентов тоже. Агент отвечает по вашим данным и подсказывает, когда цена выше рынка.' },
+          { id: 'clothes', name: 'Одежда и обувь', line: 'Размеры и наличие меняются каждый день. Агент предупреждает, что нужный размер заканчивается.' },
+          { id: 'kids', name: 'Детские товары', line: 'Родители пишут вечером и ждут быстрого ответа. Черновик готов к вашему утру.' },
+          { id: 'food', name: 'Продукты и товары повседневного спроса', line: 'Остатки уходят быстро. Агент сообщает, что пора пополнить склад, пока карточка не опустела.' },
+        ],
+        pains: [
+          {
+            pain: 'Покупатель задал вопрос в карточке и ушёл к конкуренту, потому что вы ответили поздно.',
+            fix: 'Агент готовит ответ сразу, как приходит вопрос. Вам остаётся прочитать и нажать кнопку.',
+          },
+          {
+            pain: 'Товар закончился, а карточка осталась в продаже, и покупатель получил отмену заказа.',
+            fix: 'Агент сверяет список остатков с вашим порогом и пишет вам, когда товара остаётся мало и когда его нет совсем.',
+          },
+          {
+            pain: 'Цену снижают в спешке, и товар уходит ниже того, что вы готовы принять.',
+            fix: 'Вы один раз записываете нижнюю границу цены для каждого товара. Агент никогда не предлагает ниже неё, а менять цену разрешаете только вы.',
+          },
+        ],
+        does: [
+          'Принимает вопросы покупателей списком или из подключённого кабинета. Один вопрос даёт один черновик, повтор не создаёт нового.',
+          'Отвечает только вашими формулировками: если вопрос касается слова из вашего списка ответов, текст берётся оттуда без добавлений.',
+          'Если вашего ответа нет, готовит нейтральный текст «уточним и ответим в рабочее время» и говорит вам об этом, а не придумывает характеристики.',
+          'Вопросы о возврате денег, браке, жалобе или суде не отвечает, а сразу зовёт вас.',
+          'Следит за остатками по вашему списку и один раз сообщает, когда товара мало или он закончился.',
+          'Сравнивает вашу цену с ценой конкурента и предлагает снижение не ниже вашей границы. Предложение создаёт карточка, которую одобряете только вы.',
+          'Раз в неделю присылает короткий итог: сколько вопросов пришло, на сколько отвечено, что ждёт вашего решения и какие товары заканчиваются.',
+        ],
+        demo: {
+          title: 'Агент отвечает на вопрос покупателя и предлагает цену',
+          lead: 'Так выглядит один вопрос и одно предложение по цене. Это пример на вымышленном магазине, он проигрывается сам.',
+          example: 'Пример на вымышленном магазине',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Вопрос покупателя · магазин «Тихий дом», настольная лампа',
+              text: 'Приходит вопрос под карточкой: «Здравствуйте! А на лампу есть гарантия?»',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'В вашем списке ответов есть про гарантию, беру его без изменений. Заодно вижу, что у конкурента та же лампа дешевле вашей. Предлагаю снижение, но не ниже вашей границы. Решение по цене за вами. Ответ покупателю ниже, он не уйдёт без вашей кнопки.',
+            },
+            {
+              kind: 'draft',
+              label: 'Ответ · покупателю',
+              text: 'Здравствуйте! На лампу действует гарантия магазина, талон лежит в коробке. Спасибо, что выбрали «Тихий дом».',
+              approve: 'Одобрить и отправить',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Ответ отправлен. Цену я не менял: предложение по цене ждёт вашего решения отдельной карточкой.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Один раз', text: 'Вы записываете ответы на частые вопросы по каждому товару, порог остатка и нижнюю границу цены.' },
+          { time: 'Когда пришёл вопрос', text: 'Агент готовит черновик ответа и присылает вам. Если вопрос про деньги или брак, он сразу зовёт вас.' },
+          { time: 'Когда обновился список остатков', text: 'Если товара мало или нет, вы получаете одно сообщение, а не поток уведомлений.' },
+          { time: 'Когда видна цена конкурента', text: 'Агент предлагает снижение не ниже вашей границы. Цена меняется только после вашей кнопки.' },
+          { time: 'В понедельник', text: 'Короткий итог недели: вопросы, ответы, предложения по цене и товары, которые заканчиваются.' },
+        ],
+        integrations: ['Telegram', 'Kaspi.kz (кабинет продавца)', 'Uzum Market (кабинет продавца)', 'Google Таблицы (остатки и цены)'],
+        alone: 'Принимает вопросы покупателей, готовит ответы из ваших формулировок, следит за остатками и считает, какую цену можно предложить не ниже вашей границы.',
+        waits: 'Ни один ответ не уходит покупателю без вашей кнопки, а цена не меняется без неё никогда. Агент не называет цены и сроки сам, не отвечает на вопросы о возврате денег и браке и не включает автоматический режим.',
+        needs: [
+          'Ответы на частые вопросы по каждому товару: размеры, материал, гарантия, комплектация.',
+          'Нижняя граница цены и порог остатка для каждого товара.',
+          'Откуда приходят вопросы и остатки: кабинет продавца или список, который вы вставляете сами.',
+          'Для подключения Kaspi или Uzum: доступ к кабинету продавца и ключ магазина. Пока доступа нет, вы вставляете вопросы и остатки списком, а одобренный ответ и цена приходят вам, и вы вносите их сами.',
+        ],
+        faq: [
+          { q: 'Агент сам меняет цены?', a: 'Нет. Он только предлагает цену не ниже вашей границы. Цена меняется после вашей кнопки, и этот порядок нельзя перевести в автоматический режим.' },
+          { q: 'Что, если в списке нет ответа на вопрос?', a: 'Агент подготовит нейтральный текст о том, что вы уточните и ответите, и скажет вам, что готового ответа нет. Характеристики он не придумывает.' },
+          { q: 'Как подключить Kaspi или Uzum?', a: 'Нужен доступ к кабинету продавца и ключ магазина, мы подключим его вместе с вами. Пока доступа нет, вы вставляете вопросы и остатки списком, и всё работает так же.' },
+          { q: 'Что с возвратами и жалобами?', a: 'Такие вопросы агент не отвечает. Он сообщает вам сразу, без черновика, и решаете вы.' },
+        ],
+      },
+      en: {
+        name: 'Marketplace seller',
+        headline: 'Buyers on Kaspi and Uzum get an answer, stock is watched, and you change a price only yourself',
+        promise:
+          'The agent reads buyer questions on your product cards and prepares an answer from your own wording. It watches stock and tells you when an item runs out. It sees a competitor price and suggests its own, never under the floor you set. An answer and a new price take effect only after your button.',
+        result: 'buyer questions do not stay unanswered, you learn that an item runs out in advance, and you change a price knowingly, with a clear floor',
+        metaTitle: 'AI agent for a Kaspi and Uzum seller: buyer answers, stock and prices with your approval | Fir Tech',
+        metaDescription:
+          'The agent prepares buyer answers from your wording, watches stock and suggests a price never under your floor. An answer and a price take effect only after your approval.',
+        niches: [
+          { id: 'home', name: 'Home goods', line: 'Buyers ask about size, material and warranty. You write the answers once, then the agent takes them from your list.' },
+          { id: 'electronics', name: 'Electronics and accessories', line: 'There are many compatibility questions and many competitors. The agent answers from your data and shows when the price is above the market.' },
+          { id: 'clothes', name: 'Clothes and shoes', line: 'Sizes and availability change every day. The agent warns that a needed size is running out.' },
+          { id: 'kids', name: 'Children goods', line: 'Parents write in the evening and expect a quick answer. The draft is ready for your morning.' },
+          { id: 'food', name: 'Food and everyday goods', line: 'Stock goes fast. The agent tells you it is time to refill the warehouse before the card is empty.' },
+        ],
+        pains: [
+          {
+            pain: 'A buyer asked a question on the card and went to a competitor because you answered late.',
+            fix: 'The agent prepares an answer as soon as a question arrives. You only read it and press a button.',
+          },
+          {
+            pain: 'An item ran out, the card stayed on sale, and the buyer got a cancelled order.',
+            fix: 'The agent checks the stock list against your threshold and writes to you when an item is low and when it is gone.',
+          },
+          {
+            pain: 'A price is cut in a hurry and the item goes below what you are ready to accept.',
+            fix: 'You write the price floor for each item once. The agent never suggests below it, and only you allow a price change.',
+          },
+        ],
+        does: [
+          'Takes buyer questions as a list or from a connected cabinet. One question makes one draft, a repeat does not make another.',
+          'Answers only in your wording: if a question touches a word from your answer list, the text comes from there with nothing added.',
+          'If you have no answer, it prepares a neutral text «we will check and answer in working hours» and tells you so, instead of inventing specifications.',
+          'Does not answer questions about refunds, defects, complaints or court, and calls you at once.',
+          'Watches stock from your list and tells you once when an item is low or gone.',
+          'Compares your price with a competitor price and suggests a cut never under your floor. The suggestion is a card that only you approve.',
+          'Once a week sends a short summary: how many questions came, how many were answered, what waits for your decision and which items run out.',
+        ],
+        demo: {
+          title: 'The agent answers a buyer question and suggests a price',
+          lead: 'This is one question and one price suggestion. The example uses an invented shop and plays by itself.',
+          example: 'Example with an invented shop',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Buyer question · shop Quiet House, desk lamp',
+              text: 'A question arrives under the card: «Hello! Does the lamp have a warranty?»',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'Your answer list has one about the warranty, I take it unchanged. I also see that a competitor sells the same lamp cheaper than you. I suggest a cut, never under your floor. The price decision is yours. The answer to the buyer is below and will not go without your button.',
+            },
+            {
+              kind: 'draft',
+              label: 'Answer · to the buyer',
+              text: 'Hello! The lamp has the shop warranty, the card is in the box. Thank you for choosing Quiet House.',
+              approve: 'Approve and send',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The answer was sent. I did not change the price: the price suggestion waits for your decision as a separate card.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Once', text: 'You write answers to common questions for each item, the stock threshold and the price floor.' },
+          { time: 'When a question arrives', text: 'The agent prepares a draft answer and sends it to you. If the question is about money or a defect, it calls you at once.' },
+          { time: 'When the stock list is updated', text: 'If an item is low or gone you get one message, not a stream of notices.' },
+          { time: 'When a competitor price is visible', text: 'The agent suggests a cut never under your floor. The price changes only after your button.' },
+          { time: 'On Monday', text: 'A short weekly summary: questions, answers, price suggestions and items that run out.' },
+        ],
+        integrations: ['Telegram', 'Kaspi.kz (seller cabinet)', 'Uzum Market (seller cabinet)', 'Google Sheets (stock and prices)'],
+        alone: 'Takes buyer questions, prepares answers from your wording, watches stock and works out which price can be suggested never under your floor.',
+        waits: 'No answer goes to a buyer without your button, and a price never changes without it. The agent does not name prices or terms on its own, does not answer questions about refunds and defects and never switches to automatic mode.',
+        needs: [
+          'Answers to common questions for each item: size, material, warranty, contents.',
+          'The price floor and the stock threshold for each item.',
+          'Where questions and stock come from: the seller cabinet or a list that you paste yourself.',
+          'To connect Kaspi or Uzum: access to the seller cabinet and the shop key. Until then you paste questions and stock as a list, and the approved answer and price come to you and you enter them yourself.',
+        ],
+        faq: [
+          { q: 'Does the agent change prices itself?', a: 'No. It only suggests a price never under your floor. The price changes after your button, and this order cannot be switched to automatic.' },
+          { q: 'What if the list has no answer to a question?', a: 'The agent prepares a neutral text saying that you will check and answer, and tells you that no ready answer exists. It does not invent specifications.' },
+          { q: 'How do I connect Kaspi or Uzum?', a: 'We need access to the seller cabinet and the shop key, and connect it together with you. Until then you paste questions and stock as a list and everything works the same way.' },
+          { q: 'What about refunds and complaints?', a: 'The agent does not answer such questions. It tells you at once, with no draft, and you decide.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)
