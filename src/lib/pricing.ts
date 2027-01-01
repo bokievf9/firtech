@@ -161,6 +161,7 @@ export const defaultPricing: Pricing = {
     'support-247': { setup: 280, monthly: 52, byokMonthly: 37 },
     'hr-screening': { setup: 250, monthly: 45, byokMonthly: 32 },
     'marketplace-seller': { setup: 290, monthly: 54, byokMonthly: 38 },
+    'phone-receptionist': { setup: 340, monthly: 62, byokMonthly: 44 },
   },
   agentAddons: { knowledge: 20, training: 20 },
   teamDiscount: 15,

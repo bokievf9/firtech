@@ -666,3 +666,53 @@ test('marketplace-seller is in the sitemap', async ({ request }) => {
   expect(sitemap).toContain('/ru/ai-team/agent/marketplace-seller')
   expect(sitemap).toContain('/en/ai-team/agent/marketplace-seller')
 })
+
+// Day 14, 2027-01-01: /ai-team/agent/phone-receptionist.
+test('phone-receptionist page: renders, shows the price, the demo plays to the approval and finishes', async ({ page }) => {
+  const errors = watchErrors(page)
+  await open(page, '/ru/ai-team/agent/phone-receptionist')
+  await expect(page.locator('h1')).toContainText('Ни один звонок не пропадает')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('Новый')
+  const price = page.locator('[data-day-price]')
+  await expect(price.locator('[data-sub-setup]')).toContainText('340')
+  await expect(price.locator('[data-sub-monthly]')).toContainText('62')
+  await price.getByText('Свой API-ключ').click()
+  await expect(price.locator('[data-sub-monthly]')).toContainText('44')
+
+  const demo = page.locator('[data-day-demo]')
+  await demo.scrollIntoViewIfNeeded()
+  await expect(demo.locator('[data-demo-step="review"]')).toContainText('Лира')
+  const approve = demo.locator('[data-demo-approve]')
+  await expect(approve).toBeVisible({ timeout: 15_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'waiting')
+  await expect(demo.locator('[data-demo-step="done"]')).toHaveCount(0)
+  await approve.click()
+  await expect(demo.locator('[data-demo-step="done"]')).toContainText('Сообщение отправлено', { timeout: 10_000 })
+  await expect(demo).toHaveAttribute('data-demo-state', 'done')
+  await demo.locator('[data-demo-replay]').click()
+  await expect(demo.locator('[data-demo-step]')).toHaveCount(0)
+
+  await noHorizontalOverflow(page, 'phone-receptionist page')
+  expect(errors).toEqual([])
+})
+
+test('phone-receptionist page in English', async ({ page }) => {
+  await open(page, '/en/ai-team/agent/phone-receptionist')
+  await expect(page.locator('h1')).toContainText('No call is lost')
+  await expect(page.locator('[data-sub-setup]')).toContainText('340')
+  await expect(page.locator('[data-new-badge]').first()).toHaveText('New')
+})
+
+test('the catalogue lists phone-receptionist as new', async ({ page }) => {
+  await open(page, '/ru/ai-team#agents')
+  await page.locator('[data-agents-team="all"]').click()
+  const card = page.locator('[data-day-agent-card="phone-receptionist"]')
+  await expect(card).toBeVisible()
+  await expect(card.locator('[data-new-badge]')).toHaveText('Новый')
+})
+
+test('phone-receptionist is in the sitemap', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toContain('/ru/ai-team/agent/phone-receptionist')
+  expect(sitemap).toContain('/en/ai-team/agent/phone-receptionist')
+})

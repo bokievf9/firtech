@@ -2589,6 +2589,198 @@ export const dayAgents: readonly DayAgent[] = [
       },
     },
   },
+  {
+    id: 'phone-receptionist',
+    launch: '2027-01-01',
+    dept: 'support',
+    trust: 'propose',
+    copy: {
+      ru: {
+        name: 'Голосовой администратор',
+        headline: 'Ни один звонок не пропадает: итог разговора у вас в Telegram, а звонившему уходит ваш ответ после вашей кнопки',
+        promise:
+          'Агент принимает звонки на ваш номер, записывает, о чём спросил человек, и готовит ему одно сообщение из ваших ответов. Просьбу о записи передаёт вам и время не называет. Срочное, денежное и жалобу отдаёт человеку. Сообщение уходит после вашей кнопки.',
+        result: 'пропущенные и вечерние звонки не теряются, вы видите суть каждого разговора в одном сообщении, а звонивший получает ответ от вас, а не молчание',
+        metaTitle: 'ИИ-агент голосовой администратор: итог каждого звонка в Telegram, ответ звонившему после вашей кнопки | Fir Tech',
+        metaDescription:
+          'Агент принимает звонок, записывает суть и готовит звонившему сообщение из ваших ответов. Срочное и денежное он сразу передаёт вам. Сообщение уходит после вашей кнопки.',
+        niches: [
+          { id: 'clinic', name: 'Клиники и стоматологии', line: 'Администратор занят с пациентом, телефон звонит. Звонок не теряется, а срочное сразу доходит до вас.' },
+          { id: 'salon', name: 'Салоны красоты', line: 'Мастер работает и не берёт трубку. Просьба о записи ждёт администратора в одном сообщении.' },
+          { id: 'auto', name: 'Автосервисы', line: 'Звонят вечером и в выходные, когда сервис закрыт. Утром у вас готовый список, кому перезвонить.' },
+          { id: 'cafe', name: 'Кафе и рестораны', line: 'Вопросы про адрес, часы и бронь повторяются. Ответы на них вы пишете один раз.' },
+          { id: 'school', name: 'Курсы и школы', line: 'Родители звонят в обед и вечером. Пропущенный звонок получает сообщение и запись в списке на обратный звонок.' },
+        ],
+        pains: [
+          {
+            pain: 'Звонок пропущен, человек не перезвонил и записался к тем, кто ответил.',
+            fix: 'Агент принимает звонок и записывает суть. Звонивший получает сообщение, а вы видите, кому перезвонить.',
+          },
+          {
+            pain: 'Одни и те же вопросы про адрес, часы работы и запись отнимают время у живого администратора.',
+            fix: 'Вы один раз пишете ответы. Агент берёт их без изменений и не добавляет от себя ни времени, ни цен.',
+          },
+          {
+            pain: 'Срочный или недовольный звонок теряется среди обычных и доходит до вас через день.',
+            fix: 'Слова о срочном деле, деньгах и жалобе агент распознаёт по вашему списку и сразу пишет вам. Черновика в этом случае нет, решаете вы.',
+          },
+        ],
+        does: [
+          'Принимает звонки на ваш номер и записывает, о чём спросил человек. Один звонок даёт одну карточку, повтор не создаёт новой.',
+          'Отвечает только вашими формулировками: если разговор касается слова из вашего списка ответов, текст берётся оттуда без добавлений.',
+          'Просьбу о записи не подтверждает сам: готовит нейтральное сообщение о том, что администратор подтвердит время, и показывает вам.',
+          'Пропущенному звонку готовит сообщение о том, что вы перезвоните в рабочее время.',
+          'Срочное, денежное и жалобу не отвечает, а сразу зовёт вас.',
+          'Если звонок ждёт ответа дольше заданного вами срока в рабочее время, напоминает один раз.',
+          'Раз в неделю присылает короткий итог: сколько звонков было, сколько записей просили, сколько передано вам.',
+        ],
+        demo: {
+          title: 'Агент принимает звонок и готовит сообщение звонившему',
+          lead: 'Так выглядит один звонок и одно сообщение. Это пример на вымышленной студии, он проигрывается сам.',
+          example: 'Пример на вымышленной студии',
+          replay: 'Показать ещё раз',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Звонок · студия «Лира», вечер',
+              text: 'Звонок после закрытия. Человек говорит: «Хочу записаться на среду и узнать, где вы находитесь».',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · агент владельцу',
+              text: 'Принял звонок. Человек просит запись и спрашивает адрес. Адрес есть в вашем списке ответов, беру его без изменений. Время записи я не называю: его подтвердит администратор. Сообщение звонившему ниже, оно не уйдёт без вашей кнопки.',
+            },
+            {
+              kind: 'draft',
+              label: 'Сообщение · звонившему',
+              text: 'Здравствуйте! Мы на улице Светлой, вход со двора. Приняли вашу просьбу о записи, администратор подтвердит время в рабочее время. Спасибо, что позвонили в «Лиру».',
+              approve: 'Одобрить и отправить',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · агент владельцу',
+              text: 'Сообщение отправлено. Звонок остался в списке на подтверждение времени, пока вы не закроете его.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Один раз', text: 'Вы записываете ответы на частые вопросы, рабочие часы и слова, после которых звонок сразу идёт к вам.' },
+          { time: 'Когда пришёл звонок', text: 'Агент записывает суть и присылает вам сообщение с готовым текстом для звонившего.' },
+          { time: 'Если разговор срочный', text: 'Вы получаете сигнал сразу, без черновика, и решаете сами.' },
+          { time: 'Если звонок ждёт ответа', text: 'В рабочее время вы получаете одно напоминание, а не поток уведомлений.' },
+          { time: 'В понедельник', text: 'Короткий итог недели: звонки, просьбы о записи и переданные вам.' },
+        ],
+        integrations: ['Telegram', 'Номер телефона или SIP (оператор связи)', 'SMS', 'WhatsApp Business'],
+        alone: 'Записывает суть звонка, определяет по вашим правилам, это запись, вопрос или пропущенный звонок, и готовит текст для звонившего из ваших ответов.',
+        waits: 'Ни одно сообщение не уходит звонившему без вашей кнопки. Агент не называет цены, время и сроки, не подтверждает запись и не включает автоматический режим. Срочное, денежное и жалобу отдаёт вам.',
+        needs: [
+          'Ответы на частые вопросы: адрес, часы, как записаться, что взять с собой.',
+          'Рабочие часы и слова, после которых звонок сразу идёт к вам.',
+          'Номер у оператора связи или SIP-линия, ключ оператора и сервис распознавания речи. Они оплачиваются отдельно.',
+          'Предупреждение в начале звонка о том, что разговор записывается, и согласие звонящих по правилам вашей страны.',
+          'Живой голос, который отвечает на звонок, мы подключаем как пилот на один номер. Пока доступа нет, вы вставляете заметки о звонках списком, а готовый текст приходит вам, и вы отправляете его сами.',
+        ],
+        faq: [
+          { q: 'Агент говорит голосом или пишет?', a: 'Голосовой ответ на звонок мы запускаем как пилот на один номер вместе с вами. Уже сейчас агент превращает звонок в понятное сообщение и готовит текст звонившему.' },
+          { q: 'Можно ли предложить пилот?', a: 'Да. Напишите нам, подключим один номер на время пробы, договоримся о правилах записи разговоров и о том, какие слова сразу зовут вас.' },
+          { q: 'Агент сам записывает клиента на время?', a: 'Нет. Он передаёт просьбу вам. Время подтверждает администратор, и этот порядок нельзя перевести в автоматический режим.' },
+          { q: 'Что с записью разговоров?', a: 'Нужно предупреждение в начале звонка и согласие звонящих по правилам вашей страны. Тексты разговоров агент у себя не хранит, только id, вид обращения и счётчики.' },
+        ],
+      },
+      en: {
+        name: 'Phone receptionist',
+        headline: 'No call is lost: the summary of every conversation is in your Telegram, and the caller gets your answer after your button',
+        promise:
+          'The agent takes calls on your number, notes what the person asked and prepares one message from your answers. It passes a booking request to you and names no time. Urgent, money and complaints go to a person. The message goes out after your button.',
+        result: 'missed and evening calls do not get lost, you see the point of each conversation in one message, and the caller gets an answer from you instead of silence',
+        metaTitle: 'AI voice receptionist: the summary of every call in Telegram, the caller answered after your button | Fir Tech',
+        metaDescription:
+          'The agent takes a call, notes the point and prepares a message for the caller from your answers. Urgent and money topics go straight to you. The message goes out after your button.',
+        niches: [
+          { id: 'clinic', name: 'Clinics and dentists', line: 'The administrator is with a patient and the phone rings. The call is not lost, and an urgent one reaches you at once.' },
+          { id: 'salon', name: 'Beauty salons', line: 'The master is working and cannot pick up. A booking request waits for the administrator in one message.' },
+          { id: 'auto', name: 'Auto service', line: 'People call in the evening and at weekends, when the service is closed. In the morning you have a ready list of whom to call back.' },
+          { id: 'cafe', name: 'Cafes and restaurants', line: 'Questions about the address, hours and booking repeat. You write the answers once.' },
+          { id: 'school', name: 'Courses and schools', line: 'Parents call at noon and in the evening. A missed call gets a message and a line in the callback list.' },
+        ],
+        pains: [
+          {
+            pain: 'A call is missed, the person does not call again and books with those who answered.',
+            fix: 'The agent takes the call and notes the point. The caller gets a message, and you see whom to call back.',
+          },
+          {
+            pain: 'The same questions about the address, hours and booking take time from a live administrator.',
+            fix: 'You write the answers once. The agent takes them unchanged and adds no time or price of its own.',
+          },
+          {
+            pain: 'An urgent or unhappy call gets lost among ordinary ones and reaches you a day later.',
+            fix: 'The agent recognises words about an urgent matter, money and complaints from your list and writes to you at once. There is no draft in that case, you decide.',
+          },
+        ],
+        does: [
+          'Takes calls on your number and notes what the person asked. One call makes one card, a repeat does not make another.',
+          'Answers only in your wording: if the conversation touches a word from your answer list, the text comes from there with nothing added.',
+          'Does not confirm a booking request itself: prepares a neutral message that the administrator will confirm the time, and shows it to you.',
+          'Prepares a message for a missed call saying that you will call back in working hours.',
+          'Does not answer urgent, money and complaint topics, and calls you at once.',
+          'If a call waits for an answer longer than the limit you set, inside working hours, it reminds you once.',
+          'Once a week sends a short summary: how many calls came, how many asked to book, how many were passed to you.',
+        ],
+        demo: {
+          title: 'The agent takes a call and prepares a message for the caller',
+          lead: 'This is one call and one message. The example uses an invented studio and plays by itself.',
+          example: 'Example with an invented studio',
+          replay: 'Play again',
+          steps: [
+            {
+              kind: 'review',
+              label: 'Call · studio Lira, evening',
+              text: 'A call after closing. The person says: «I want to book for Wednesday and find out where you are».',
+            },
+            {
+              kind: 'agent',
+              label: 'Telegram · agent to the owner',
+              text: 'I took the call. The person asks to book and asks for the address. The address is in your answer list, I take it unchanged. I do not name a booking time: the administrator will confirm it. The message to the caller is below and will not go without your button.',
+            },
+            {
+              kind: 'draft',
+              label: 'Message · to the caller',
+              text: 'Hello! We are on Svetlaya street, the entrance is from the yard. We got your booking request, the administrator will confirm the time in working hours. Thank you for calling Lira.',
+              approve: 'Approve and send',
+            },
+            {
+              kind: 'done',
+              label: 'Telegram · agent to the owner',
+              text: 'The message was sent. The call stays in the list waiting for a confirmed time until you close it.',
+            },
+          ],
+        },
+        day: [
+          { time: 'Once', text: 'You write answers to common questions, working hours and the words after which a call goes straight to you.' },
+          { time: 'When a call comes', text: 'The agent notes the point and sends you a message with a ready text for the caller.' },
+          { time: 'If the conversation is urgent', text: 'You get a signal at once, with no draft, and decide yourself.' },
+          { time: 'If a call waits for an answer', text: 'In working hours you get one reminder, not a stream of notices.' },
+          { time: 'On Monday', text: 'A short weekly summary: calls, booking requests and those passed to you.' },
+        ],
+        integrations: ['Telegram', 'Phone number or SIP (telecom operator)', 'SMS', 'WhatsApp Business'],
+        alone: 'Notes the point of a call, decides by your rules whether it is a booking, a question or a missed call, and prepares a text for the caller from your answers.',
+        waits: 'No message goes to a caller without your button. The agent does not name prices, times or terms, does not confirm a booking and never switches to automatic mode. It hands urgent, money and complaint topics to you.',
+        needs: [
+          'Answers to common questions: address, hours, how to book, what to bring.',
+          'Working hours and the words after which a call goes straight to you.',
+          'A number from a telecom operator or a SIP line, the operator key and a speech recognition service. They are paid separately.',
+          'A notice at the start of the call that the conversation is recorded, and the callers consent under the rules of your country.',
+          'The live voice that answers a call we connect as a pilot on one number. Until then you paste call notes as a list, and the ready text comes to you and you send it yourself.',
+        ],
+        faq: [
+          { q: 'Does the agent speak or write?', a: 'We launch the voice answer to a call as a pilot on one number together with you. Already now the agent turns a call into a clear message and prepares a text for the caller.' },
+          { q: 'Can we start with a pilot?', a: 'Yes. Write to us, we connect one number for a trial, and agree on the rules for recording calls and on the words that call you at once.' },
+          { q: 'Does the agent book a client for a time itself?', a: 'No. It passes the request to you. The administrator confirms the time, and this order cannot be switched to automatic.' },
+          { q: 'What about recording calls?', a: 'A notice at the start of the call and the callers consent under the rules of your country are needed. The agent does not keep call texts, only the id, the kind of request and counters.' },
+        ],
+      },
+    },
+  },
 ]
 
 export const dayAgentIds = dayAgents.map((a) => a.id)
